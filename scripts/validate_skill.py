@@ -124,7 +124,7 @@ def main() -> int:
         ROOT / "validation" / "scores" / "boundary-judge.md",
         ROOT / "validation" / "scores" / "task-judge.md",
     ]
-    for n in ["00-prior.md", "01-writings.md", "02-conversations.md", "03-expression-dna.md", "04-external-views.md", "05-decisions.md", "06-timeline.md", "07-catalog.md", "holdout.md"]:
+    for n in ["00-prior.md", "01-writings.md", "02-conversations.md", "03-expression-dna.md", "04-external-views.md", "05-decisions.md", "06-timeline.md", "07-catalog.md", "08-supplement-v1.1.md", "holdout.md"]:
         required.append(SKILL_DIR / "references" / "research" / n)
     for p in required:
         if not p.exists():
@@ -182,8 +182,8 @@ def main() -> int:
     cards = re.findall(r"^## (C\d{2})\b", casebook, re.M)
     idx_block = skill_text[skill_text.find("## Case index") :]
     idx_codes = re.findall(r"^\| (C\d{2}) \|", idx_block, re.M)
-    if len(cards) != 29:
-        fail(errors, f"expected 29 case cards, found {len(cards)}")
+    if len(cards) != 39:
+        fail(errors, f"expected 39 case cards, found {len(cards)}")
     if cards != idx_codes:
         fail(errors, f"case index mismatch: cardbook={cards[:3]}... index={idx_codes[:3]}... (counts {len(cards)} vs {len(idx_codes)})")
     if not errors:
@@ -208,10 +208,12 @@ def main() -> int:
         checks.append(f"relative links: {n_links} checked, all resolve")
 
     # 8. Sensible evidence totals
-    if "79/100" not in (SKILL_DIR / "FIDELITY.md").read_text(encoding="utf-8"):
-        fail(errors, "FIDELITY.md missing the 79/100 scorecard headline")
+    fidelity = (SKILL_DIR / "FIDELITY.md").read_text(encoding="utf-8")
+    m = re.search(r"\*\*Total:\s*(\d+(?:\.\d+)?)/100", fidelity)
+    if not m:
+        fail(errors, "FIDELITY.md missing a '**Total: X/100' scorecard headline")
     else:
-        checks.append("fidelity scorecard present (79/100, Grade B)")
+        checks.append(f"fidelity scorecard present ({m.group(1)}/100)")
 
     if errors:
         print("VALIDATION FAILED")

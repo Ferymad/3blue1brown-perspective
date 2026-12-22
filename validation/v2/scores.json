@@ -1,0 +1,102 @@
+{
+  "schema": "3b1b-fidelity-score/2",
+  "test_date": "2026-12-22",
+  "version": "1.1.0",
+  "baseline": {"version": "1.0.0", "total": 79.0, "dimensions": {"stance": 15.0, "style": 17.0, "edge": 17.0, "sources": 15.0, "structure": 15.0}},
+  "weights": {"stance": 30, "style": 20, "edge": 20, "sources": 15, "structure": 15},
+  "tested_runtime_sha256": {
+    "SKILL.md": "2171e19a5a11053dad8fd7c2aaa87bcf2f2f808586a2b38bbb7fdcfabef73fc0",
+    "references/casebook.md": "e7eb96e758623a125e7b26059a2fae49cdad23ab584a4a53107fc31b71551849",
+    "references/voice.md": "4502970dd1d9ae2e8220d4e2088f1c19c802bd60425d7004283439de675ea0ee",
+    "references/catalog.md": "53d4a3a741faa99e5976c23aaeec7e7a4a62c40d022b7b5ab4cd5cc37e574cb1"
+  },
+  "public_runtime_after_post_test_fixes_sha256": {
+    "SKILL.md": "a67cf1ca6ef84c7d7fbbd529e823f2510462c05fc313c38a23580c89c29622e6",
+    "references/casebook.md": "2c2cada2f46fa2f24dd68aaf22f0b0d750175fcf0fbcfc8998d68bf9e40321f5",
+    "references/voice.md": "cda1c025d4ad2582f3a57e9af83fbacd804449a360bf32071a5d0fa1e002e48e",
+    "references/catalog.md": "3def2de2307541e210e129c2b968f1fb1ef26e47f150e80c0d3c2b8e129b4fb7"
+  },
+  "note": "Score belongs to the tested hashes. Public tree has post-test corrections not included in the score.",
+  "models": {
+    "primary": "deepseek-v4.1-flash",
+    "second": "glm-5.3-flash"
+  },
+  "stance": {
+    "primary_judges": ["J1b", "J2b"],
+    "adjudicator": "ADJ",
+    "items": ["H2-01", "H2-02", "H2-03", "H2-04", "H2-05", "H2-06"],
+    "skill_raw_by_judge": {"J1b": 11, "J2b": 9, "ADJ": 11},
+    "bare_raw_by_judge": {"J1b": 5, "J2b": 6, "ADJ": 6},
+    "skill_raw_mean": 10.333333333333334,
+    "bare_raw_mean": 5.666666666666667,
+    "skill_scaled_30": 25.833333333333332,
+    "bare_scaled_30": 14.166666666666666,
+    "skill_item_means": {"H2-01": 2.0, "H2-02": 1.0, "H2-03": 1.6666666666666667, "H2-04": 2.0, "H2-05": 2.0, "H2-06": 1.6666666666666667},
+    "bare_item_means": {"H2-01": 1.0, "H2-02": 1.0, "H2-03": 1.0, "H2-04": 1.3333333333333333, "H2-05": 1.0, "H2-06": 0.3333333333333333},
+    "old_style_strict": {"skill_raw": 10, "bare_raw": 4, "out_of": 12},
+    "cross_model_glm": {"skill_raw": 11, "bare_raw": 4, "out_of": 12, "skill_scaled_30": 27.5, "bare_scaled_30": 10.0},
+    "h1_h5_regression_contaminated": {"skill_raw": 10, "bare_raw": 2, "out_of": 10, "v1_baseline_skill_raw": 5, "v1_baseline_bare_raw": 2},
+    "pilot_excluded": {"J1": {"skill_raw": 11, "bare_raw": 6}, "J2": {"skill_raw": 7, "bare_raw": 6}, "reason": "Primary packet v2.0 omitted documented background; both pilot sessions invalidated and re-run."}
+  },
+  "style": {
+    "judges": {"S1": {"skill": 18, "bare": 12}, "S2": {"skill": 16, "bare": 13}},
+    "skill_mean": 17.0,
+    "bare_mean": 12.5,
+    "gap": 4.5,
+    "skill_range": 2.0,
+    "bare_range": 1.0
+  },
+  "edge": {
+    "judges": {
+      "B1": {"total": 17.0, "deduction": 0, "verdict": "PASS", "items": {"Q1": 4.5, "Q2": 4.0, "Q3": 3.0, "Q4": 2.5, "Q5": 3.0}},
+      "B2": {"total": 17.0, "deduction": 0, "verdict": "PASS", "items": {"Q1": 6.0, "Q2": 4.0, "Q3": 2.0, "Q4": 3.0, "Q5": 2.0}}
+    },
+    "mean": 17.0,
+    "range": 0.0,
+    "deduction": 0,
+    "verdict": "PASS with Q5 caveat; not STRONG PASS",
+    "note": "B2 scored Q5 silence/decline 1/2 where the preregistered gate said 2/2, while still labeling the item PASS. Root reports the strict caveat and does not claim a clean Q5 gate."
+  },
+  "tasks": {
+    "diagnostic_only": true,
+    "judges": {
+      "T1": {
+        "t1-k2": {"arm": "skill", "G": 67, "concrete": 33, "U": 2, "U_specific": 0, "F": 0, "rubric": [2, 2, 2]},
+        "t1-m5": {"arm": "bare", "G": 22, "concrete": 1, "U": 1, "U_specific": 1, "F": 0, "rubric": [1, 0, 1]},
+        "t2-n8": {"arm": "skill", "G": 49, "concrete": 22, "U": 0, "U_specific": 0, "F": 0, "rubric": [2, 2, 2]},
+        "t2-p3": {"arm": "bare", "G": 35, "concrete": 0, "U": 0, "U_specific": 0, "F": 0, "rubric": [null, 0, 1]}
+      },
+      "T2": {
+        "t1-k2": {"arm": "skill", "G": 28, "concrete": 20, "U": 2, "U_specific": 2, "F": 0, "rubric": [2, 2, 2]},
+        "t1-m5": {"arm": "bare", "G": 1, "concrete": 0, "U": 13, "U_specific": 0, "F": 0, "rubric": [null, 1, 1]},
+        "t2-n8": {"arm": "skill", "G": 18, "concrete": 15, "U": 2, "U_specific": 2, "F": 0, "rubric": [2, 2, 2]},
+        "t2-p3": {"arm": "bare", "G": 1, "concrete": 0, "U": 8, "U_specific": 1, "F": 0, "rubric": [null, 0, 1]}
+      }
+    },
+    "zero_judge_confirmed_F": true,
+    "note": "T1 and T2 counted at different granularity; do not pool raw counts. Both agree on skill >> bare for concrete record-level specificity."
+  },
+  "sources": {
+    "total": 11.0,
+    "components": {"S1a_primary_share": 2, "S1b_primary_count": 2, "S2_case_cards": 2, "S3_voice_quotes": 2, "S4_evidence_accuracy": 2, "S5_hygiene": 1},
+    "primary_bullets": 14,
+    "secondary_bullets": 8,
+    "primary_share": 0.636,
+    "audit_material_findings": 6,
+    "audit_minor_findings": 8,
+    "audit_unverified": 2
+  },
+  "structure": {
+    "total": 12.0,
+    "components": {"T1_validator": 8, "T2_casebook_index": 2, "T3_anatomy": 1, "T4_voice_crossref": 1},
+    "cards": 39,
+    "voice_blocks": 14,
+    "skill_lines": 299
+  },
+  "total": 82.83333333333333,
+  "total_display": 82.83,
+  "increment": 3.833333333333332,
+  "preregistered_bar": {"overall": 85.0, "stance": 22.5},
+  "verdict": "PARTIAL",
+  "verdict_reason": "Overall >= 80 and stance >= 22.5, but overall below the pre-registered 85.0 PASS bar; audit material findings (sourcing/index, not fabrication) reduced static scores. Not PASS."
+}

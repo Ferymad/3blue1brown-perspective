@@ -120,7 +120,7 @@ Rank/order as returned by TranscriptAPI `list_channel_videos(sort=popular)` on 2
 
 ## 4. Recent long-form videos — the 25 most recent (10 in 2026, 13 in 2025, 2 from late 2024)
 
-Notes paraphrase the official RSS description/first line or the companion Substack subtitle. Verbatim descriptions for the latest 15 are in shared `sources/metadata/channel-latest-3b1b.md`.
+Notes paraphrase the official RSS description/first line or the companion Substack subtitle. Verbatim descriptions for the latest 15 are kept in the working research archive.
 
 | Date | Title | ID | Views | Note |
 |---|---|---|---|---|

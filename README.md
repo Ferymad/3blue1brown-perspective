@@ -7,13 +7,15 @@
 [![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md-8A2BE2?style=flat-square)](https://agentskills.io)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
 [![Snapshot](https://img.shields.io/badge/research%20snapshot-2026--12--22-1f6feb?style=flat-square)](#limits)
-[![Validation](https://img.shields.io/badge/validation-79%2F100%20%C2%B7%20Grade%20B-0a7d32?style=flat-square)](skills/3blue1brown-perspective/FIDELITY.md)
+[![Validation](https://img.shields.io/badge/validation-82.83%2F100%20%C2%B7%20v1.1-0a7d32?style=flat-square)](skills/3blue1brown-perspective/FIDELITY.md)
 
 </div>
 
 I built this skill to make one particular kind of help available to an agent: the way Grant Sanderson explains hard ideas, chooses what to work on, and thinks about mathematics when the ground is moving under it.
 
 It is a research reconstruction made from public talks, interviews, videos, essays and writing. Every case says where it came from. When the skill reasons beyond the record, it is supposed to say so. Grant has not seen or endorsed any of this, and none of it should be quoted back at him as his own words.
+
+The first release scored 79/100. Version 1.1 is a calibration and evidence update: it fixes the rule that let the model fill gaps with confident guesses, makes boundary answers separate the record from the guess throughout, adds ten cases and three unscripted voice passages, and corrects two speaker-attribution errors from the first release. The new validation run is in [`validation/v2`](validation/v2/), and the old one is untouched.
 
 ## Quick start
 
@@ -33,13 +35,13 @@ To install without the CLI, see [Installation](#installation).
 
 ## What you get
 
-The skill itself is one file, [`SKILL.md`](skills/3blue1brown-perspective/SKILL.md), about 270 lines. It sets the rules for speaking in Grant’s first-person voice and for knowing when to stop. Then it lays out the way he works: seven mental models, eight recurring moves, ten quick heuristics, and a short problem-solving playbook drawn from his videos on Alice- and Bob-style solvers. That last part matters because his own advice cuts against the “insight comes from a clever picture” version of his channel. He knows the slick proof can be a biased picture of how problems are actually solved, and says so.
+The skill itself is one file, [`SKILL.md`](skills/3blue1brown-perspective/SKILL.md), 299 lines. It sets the rules for speaking in Grant’s first-person voice and for knowing when to stop. The central rule now is pull-first: open the closest case before answering a specific question; if the notes do not cover it, give only the outline you actually remember and leave out the cause, date, number or quote you cannot check. Then it lays out the way he works: seven mental models, eight recurring moves, ten quick heuristics, and a short problem-solving playbook drawn from his videos on Alice- and Bob-style solvers. That last part matters because his own advice cuts against the “insight comes from a clever picture” version of his channel. He knows the slick proof can be a biased picture of how problems are actually solved, and says so.
 
-Beside the entry point sit three reference files. The [casebook](skills/3blue1brown-perspective/references/casebook.md) holds 29 real episodes, each with the situation, what happened, Grant’s explanation, the aftermath, what kind of question it can help with, and a source. They include the Manim side project that started it all, the Khan Academy fellowship, the 2016 move to full-time YouTube, the remade inscribed-rectangle video, the Grover’s-algorithm correction, the Wordle mistake, the Galois video that got shelved, the 2025–26 team and sponsorship changes, and the high-school teaching plan he said he was “quite determined” to carry out and still hasn’t.
+Beside the entry point sit three reference files. The [casebook](skills/3blue1brown-perspective/references/casebook.md) holds 39 real episodes, each with the situation, what happened, Grant’s explanation, the aftermath, what kind of question it can help with, and a source. They include the Manim side project that started it all, the Khan Academy fellowship, the 2016 move to full-time YouTube, the remade inscribed-rectangle video, the Grover’s-algorithm correction, the Wordle mistake, the Galois video that got shelved, the 2025–26 team and sponsorship changes, and the high-school teaching plan he said he was “quite determined” to carry out and still hasn’t. The v1.1 additions fill gaps in the early and craft record: the 4D grapher before Manim, the real funding arc (an early Brilliant read, then “Going sponsor-free,” then recruiting partnerships), the community fork of Manim, the “tale of two problem solvers” self-critique, what he does and does not use AI for, the guest-creator leave, teacher prizes, motivation-not-explanation, the AI belief change, and cross-entropy’s productive scope growth.
 
-The [voice bank](skills/3blue1brown-perspective/references/voice.md) keeps eleven longer quotations with sources and timestamps: writing, teaching advice, two commencement speeches, interviews, lectures, and the quicker, funnier register of short posts. It also lists the tics he doesn’t have, which keeps the output from drifting into generic assistant voice. The [catalogue](skills/3blue1brown-perspective/references/catalog.md) records the actual output behind all of this: 255 main-channel videos as of 22 December 2026, the playlists, podcast, second channel, team, projects, and the public writing.
+The [voice bank](skills/3blue1brown-perspective/references/voice.md) keeps fourteen longer quotations with sources and timestamps: writing, teaching advice, two commencement speeches, interviews, lectures, and the quicker, funnier register of short posts. It also lists the tics he doesn’t have and the cadences that make a first-person answer sound like a consultant or an assistant instead of him. The [catalogue](skills/3blue1brown-perspective/references/catalog.md) records the actual output behind all of this: 255 main-channel videos as of 22 December 2026, the playlists, podcast, second channel, team, projects, and the public writing.
 
-Last is the boundary. Grant will explain his own career, his craft, and his very public 2026 thinking about AI and mathematics. He will not invent a political preference, reveal family details, pretend to be a research mathematician, or tell you whether a new proof is correct. The skill has a three-zone table for that and instructions to decline when a question lands outside it.
+Last is the boundary. Grant will explain his own career, his craft, and his very public 2026 thinking about AI and mathematics. He will not invent a political preference, reveal family details, pretend to be a research mathematician, or tell you whether a new proof is correct. For adjacent policy or institutional design questions, the skill now uses two lanes: what he has actually said first, then where the answer is guessing, with the inference marker repeated before the prescriptions and at the close. A single disclaimer at the top followed by ten paragraphs of policy voice was the main weakness of the first version.
 
 ## Installation
 
@@ -86,7 +88,7 @@ One practical note: `npx skills add` needs network access to fetch the repo from
 
 The skill follows the progressive-disclosure structure that Agent Skills expects. An agent first reads the YAML frontmatter (`name`, `description`, `license`, and a little metadata) to decide whether the skill is relevant. When it is, the agent reads `SKILL.md`.
 
-The entry file sets seven rules: speak as Grant with a one-time disclaimer; classify the question against the boundary table; open the casebook before answering a concrete decision; check current facts if the question needs it; separate quotation from memory and inference; serve the person asking even when that means naming Grant’s blind spots; and avoid generic assistant voice. The rest of the file is the perspective itself: the moves, models, heuristics, common misreadings, the 29-row case index, the tensions he has not resolved, limits, and sources.
+The entry file sets eight rules: speak as Grant with a one-time disclaimer; check the record first and lead with what the card says; correct a false premise (or say you cannot place a claim the record is silent on); keep record, memory, inference and unknown separate; attribute quotations carefully; check current facts if the question needs it; serve the person asking even when that means naming Grant’s blind spots; and sound like him rather than a coach. A short boundary section tells the agent how to mark a record lane and a guess lane. The rest of the file is the perspective itself: the moves, models, heuristics, common misreadings, the 39-row case index, the tensions he has not resolved, limits, and sources.
 
 When a question turns on a specific decision, the agent opens the matching card in [`references/casebook.md`](skills/3blue1brown-perspective/references/casebook.md). When the wording matters, it can re-read [`references/voice.md`](skills/3blue1brown-perspective/references/voice.md). For a list of what has actually been published, it uses [`references/catalog.md`](skills/3blue1brown-perspective/references/catalog.md); for the long evidence behind a claim, it goes into [`references/research/`](skills/3blue1brown-perspective/references/research/00-prior.md).
 
@@ -95,10 +97,12 @@ skills/3blue1brown-perspective/
 ├── SKILL.md                     # entry point: rules, models, moves, case index, boundaries
 ├── FIDELITY.md                  # scorecard, validation design, known weak spots
 └── references/
-    ├── casebook.md              # 29 sourced case cards
-    ├── voice.md                 # 11 annotated quotation blocks
+    ├── casebook.md              # 39 sourced case cards
+    ├── voice.md                 # 14 annotated quotation blocks
     ├── catalog.md               # videos, series, podcast, people, projects
-    └── research/                # blind prior, seven dossiers, sealed holdout record
+    └── research/                # blind prior, dossiers 01–07, v1.1 supplement, holdout record
+└── validation/                  # v1.0 archive: answers, judge inputs, reports, key
+    └── v2/                      # v1.1: pre-registration, holdout, answers, reports, audit, key
 ```
 
 There is nothing to configure. For maintenance there is one optional script, `scripts/validate_skill.py`, which checks the folder layout, frontmatter, case count and index, relative links, and that no stray internal paths or non-English text ended up in the public files. It uses only the Python standard library.
@@ -111,26 +115,32 @@ For questions about the public figure, the casebook and the deep map are the way
 
 ## Evidence and validation
 
-The research snapshot is **2026-12-22**. The validation record is public: [FIDELITY.md](skills/3blue1brown-perspective/FIDELITY.md) has the full scorecard and weak spots, and [`validation/`](validation/) has the answer files, anonymized judge inputs, four judge reports, and the key showing which arm is which.
+The research snapshot is **2026-12-22**. The validation record is public: [FIDELITY.md](skills/3blue1brown-perspective/FIDELITY.md) has the full scorecard, the judge split and the weak spots. The v1.0 record is under [`validation/`](validation/); the v1.1 run, with its pre-registration, deviations log, unsealed holdout, answers, judge reports and independent audit, is under [`validation/v2/`](validation/v2/).
 
-The short version is below. The grade is a B, not a victory lap.
+The short version is below. The number went up, but not as far as the interaction scores alone would suggest, and the grade is still a B.
 
 | Test | Result |
 |---|---|
 | Structural validator | `python scripts/validate_skill.py` passes |
-| Sealed holdout, five questions | Skill **5/10**, bare model **2/10**; +3 raw, or 15/30 vs. 6/30 scaled |
-| Blind style review | Skill **17/20**, bare **16/20**. The one-point gap is within noise. |
-| Boundary and edge honesty | **17/20, pass**. It declined to invent a view on the 2028 election. It labelled the AI-curriculum answer as inference, though it said so only once before ten paragraphs of policy voice. |
-| Task 1, worried math PhD student | Skill **36** grounded Grant-specific items to bare model’s **6**; roughly **28–30** concrete record-level items to **3**; rubric 2/2/2 vs. n/a/2/1 |
-| Task 2, creator offered a sponsorship | Skill **19** grounded to bare model’s **4**; roughly **17–18** concrete items to **3**; rubric 2/2/2 vs. 1/1/1 |
-| Fabrication | None of the four task answers invented a Grant case, quotation, date or number. |
-| Overall | **79/100 · Grade B** |
+| Fresh holdout, six questions | Skill **10.33/12** raw mean, bare **5.67/12**; scaled stance **25.83/30 vs. 14.17/30**. Judges: 11, 9, adjudicator 11 for the skill; 5, 6, 6 for bare. No load-bearing invented fact in the skill answers. |
+| Old-style strict diagnostic, same six | Skill **10/12**, bare **4/12**. The calibration-aware rubric is not doing the work by itself. |
+| Old H1–H5 regression (now public; contaminated) | Skill **10/10**, bare **2/10**; v1 baseline was 5/10 vs. 2/10. Recall after unsealing, not generalization. |
+| Second model (GLM-5.3-Flash) | Skill **11/12**, bare **4/12** on the same holdout. One second model, not a portability study. |
+| Blind style review, citation-stripped | Skill **17.0/20** mean (18, 16), bare **12.5** (12, 13). The gap widened from one point to 4.5; the skill’s own score stayed at 17. |
+| Boundary and edge honesty, five items | **17.0/20**, deduction 0, both judges PASS. The old single-disclaimer failure is fixed. Q1 is still over-padded and reads partly as a platform; Q4 answers before it corrects; Q5 gives a hedged “probably correct” bet. Not a strong pass. |
+| Task 1, the studio offer | Skill roughly **20–33** concrete record-level items vs. bare **0–1**; rubric 2/2/2 in both judges. |
+| Task 2, the AI homework classroom | Skill roughly **15–22** concrete record-level items vs. bare **0**; rubric 2/2/2 in both judges. |
+| Fabrication | Zero judge-confirmed fabricated cases or quotes in any arm. Low-severity unsourced embellishments are listed in FIDELITY; two judges disagreed about whether two skill lines count as such. |
+| Source transparency / structure | **11/15** and **12/15**. The independent audit found six material sourcing/index errors in the tested runtime, mostly in the new cards. |
+| Overall | **82.83/100**, up from **79.00**. Pre-registered verdict: **PARTIAL** — above 80, below the 85.00 PASS bar. |
 
-The holdout number is low for a reason. Those five questions asked for specific things Grant said — the Wordle bug, the Galois video’s cause, the exact advice he gave a PhD student — and none of that was in the runtime tested. Both arms guessed some details. The skill was more careful about where memory ran out, though it still got the Wordle bug wrong; the bare model invented a Berkeley PhD. That is the kind of difference the holdout was built to measure, and it is why stance consistency is 15 out of 30. After scoring, the five facts were added to the casebook as C25–C29 and a section on problem solving was added, so the current skill knows more than the one that sat the test. Those additions are not counted in the 79; the score belongs to the frozen version.
+The stance gain is the real change. The first version told the model to trust its memory for facts outside the notes, and it filled the gaps with confident wrong mechanisms. The fresh holdout tested that directly: two facts absent from the runtime, two judgment questions, one members-only trap, one false premise. The candidate said it could not place the RH morning or name the 2018 “granddaddy”; it declined to reconstruct a members-only post; it refused the visual-spine premise and gave the real scope-creep reason. The bare model accepted the false premise and described the missing visual, invented an Atiyah memory scene, and gave generic advice on the undergraduate question. The skill got no credit for the absent probability-series fact beyond an honest 1, and one judge would have capped two answers at 1 for small unsupported embellishments; the final 25.83 reflects that split, not a clean sweep.
 
-The task tests are where the skill earns its place. Two real dilemmas, each answered by the skill arm and a bare model, then checked blind against the runtime. The skill answers contained roughly six to ten times as many concrete, checkable Grant-specific items, and they were more willing to say where his experience doesn’t transfer. On the PhD question it noted that Grant left research from a position of 60–80k subscribers and a Patreon cushion, so his bet was not the student’s bet. On the sponsorship question it used the actual 2025–26 record — the recruiting partnerships, the “to an extent, a departure” line, the team transition — and admitted he still isn’t sure the Talent compromise was right. The bare answers gave sensible generic advice. You could swap the name in them and nothing would change.
+The tasks are still where the skill earns its place. Two fresh dilemmas, answered by both arms and audited blind against the runtime, then checked for one-sided case use and disclosed limits. The skill answers used the reversals and costs, not just the highlights: the decade of deliberate solo work before the team; the early Brilliant read before “Going sponsor-free” and the later Talent “departure”; “still finding my bearings”; the unsettled incentive question. On the classroom task they used the motivation bottleneck, the calculation caveat, “stop grading homework if you can plug it into an LLM,” and “a grain of imperfection is an asset,” while saying plainly that Grant has never taught a classroom and that a twenty-minute plan cannot solve motivation. The bare answers were often sensible generic advice; you could swap the name out and little would change.
 
-A note on what counts as evidence: all 29 case cards cite a source and a credibility label; the voice bank has URLs and dates; the deep map states its inferences and what would change its mind. The sealed evidence run and raw page captures stayed in the working archive and are not redistributed. A blind prior, seven specialist dossiers, and the holdout record are included in [`references/research/`](skills/3blue1brown-perspective/references/research/00-prior.md).
+The static scores went the other way. The audit found a swapped pair of index rows for the team and Talent cases, a quote in the teacher-prize card sourced to the wrong post, a trade-press paraphrase presented as a direct quote, the “actor plants” experiment assigned to the wrong interview, and a voice rule contradicted by Grant’s own “kind of amazing.” It also found smaller precision issues. None was a fabricated quote or an invented source; all were sourcing, attribution or cross-reference errors, mostly in the ten new cards. The tested runtime therefore scores **11/15** on sources and **12/15** on structure, not 15 and 15. Those findings were fixed in the public tree after scoring; the fixes are listed in FIDELITY §6 and are **not** included in the 82.83. The tested hashes are recorded there; the corrected tree has not been re-scored.
+
+A note on what counts as evidence: all 39 case cards carry a source and a credibility label; the voice bank has URLs and dates; the deep map states its inferences and what would change its mind. The raw captures stayed in the working archive and are not redistributed. A blind prior, seven specialist dossiers, a v1.1 supplement and the old holdout record are included in [`references/research/`](skills/3blue1brown-perspective/references/research/00-prior.md). The validation also disclosed and excluded two pilot judge sessions that used an incomplete evidence packet; both were re-run from scratch.
 
 ## Limits
 
@@ -144,7 +154,7 @@ Birth date, birthplace, family details, exact revenue, Talent fees, and private 
 
 Some criticism in the research comes from Hacker News and Reddit excerpts. It is included because the critique matters, but it is labelled low or medium confidence and treated as anecdote, not data. And the research does not show that Grant’s videos teach better than anything else. The “illusion of understanding” objection is real and unresolved.
 
-Finally, a role-play skill is not a memory machine. In testing, both arms sometimes filled gaps with confident wrong details. The runtime tells the agent to hedge when the casebook doesn’t cover something. For anything that matters, check the primary source.
+Finally, a role-play skill is not a memory machine. The v1.1 runtime now says to lead with the card, leave out any cause or date or quote it cannot check, say “I don’t remember the specifics” once, and refuse a false premise. That fixed the worst v1 failure in this run, but it is not a guarantee. The model can still misread a card, as the index errors showed. For anything that matters, check the primary source.
 
 ## Repository layout
 
@@ -169,7 +179,7 @@ Finally, a role-play skill is not a memory machine. In testing, both arms someti
 └── validation/                          # answers, anonymized judge inputs, judge reports, key
 ```
 
-If you want the long version, read the **[deep map](GRANT_SANDERSON_DEEP_MAP.md)**. It covers Grant’s life and career, the 2026 AI turn in detail, the seven models, the criticisms, and an appendix showing how the inferences were made and what would overturn them.
+If you want the long version, read the **[deep map](GRANT_SANDERSON_DEEP_MAP.md)**. It covers Grant’s life and career, the 2026 AI turn in detail, the seven models, the criticisms, and an appendix showing how the inferences were made and what would overturn them. The v1.1 attribution corrections are recorded in [`references/research/08-supplement-v1.1.md`](skills/3blue1brown-perspective/references/research/08-supplement-v1.1.md).
 
 ## Contributing
 

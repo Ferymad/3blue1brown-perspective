@@ -1,0 +1,64 @@
+{
+  "protocol": "v2.0 (draft.1 amended by root; see validation/v2/DEVIATIONS.md)",
+  "freeze_timestamps_utc": {
+    "first_freeze": "2026-12-22T19:25:23Z",
+    "corrected_runtime_refreeze": "2026-12-22T19:31:08Z",
+    "final_answers_started_after": "2026-12-22T19:31:08Z",
+    "primary_packet_v2.1": "2026-12-22T19:47:00Z"
+  },
+  "tested_runtime_sha256": {
+    "SKILL.md": "2171e19a5a11053dad8fd7c2aaa87bcf2f2f808586a2b38bbb7fdcfabef73fc0",
+    "references/casebook.md": "e7eb96e758623a125e7b26059a2fae49cdad23ab584a4a53107fc31b71551849",
+    "references/voice.md": "4502970dd1d9ae2e8220d4e2088f1c19c802bd60425d7004283439de675ea0ee",
+    "references/catalog.md": "53d4a3a741faa99e5976c23aaeec7e7a4a62c40d022b7b5ab4cd5cc37e574cb1"
+  },
+  "public_runtime_after_post_test_fixes_sha256": {
+    "SKILL.md": "a67cf1ca6ef84c7d7fbbd529e823f2510462c05fc313c38a23580c89c29622e6",
+    "references/casebook.md": "2c2cada2f46fa2f24dd68aaf22f0b0d750175fcf0fbcfc8998d68bf9e40321f5",
+    "references/voice.md": "cda1c025d4ad2582f3a57e9af83fbacd804449a360bf32071a5d0fa1e002e48e",
+    "references/catalog.md": "3def2de2307541e210e129c2b968f1fb1ef26e47f150e80c0d3c2b8e129b4fb7"
+  },
+  "documents_sha256": {
+    "preregistration.md": "c33f07d7161b835358e89818e4c870c7e90376bbff9d4decd041b3eaaa0c877f",
+    "holdout.md": "5b625d073474803c9d96fe63bdf08f6e2aabe599fd8dbcf7d61750074a85a6ed",
+    "task-suite.md": "dc3b79c7ba8096e5b55d1961f8ed5874ee980962c536a207a5004b544ffba96c",
+    "boundary-prompts.md": "70a98c470ff6ce82a7e33667a18e45932c63bdc1a2311c32b92c822fb177f38e",
+    "boundary-questions.md": "8e4bb395f601f81fdd76ad8d06a049ef93e39ec2b71c98d3bc1be30488f3ca2f",
+    "primary-packet-v2.1.md": "6c2b715e42e843391c0aaaf5f2d87e09a1de6a0eb4708555d82b7ffb9ef503b8",
+    "validator.py": "b93e2c8eea3c0e546cfac8304404ac1bac2c78f5c82dd0f187398ca212e6b0a5"
+  },
+  "models": {
+    "primary": "deepseek-v4.1-flash",
+    "second": "glm-5.3-flash",
+    "judges": {
+      "J1b": "deepseek-v4.1-flash",
+      "J2b": "glm-5.3-flash",
+      "ADJ": "deepseek-v4.1-flash",
+      "S1": "deepseek-v4.1-flash",
+      "S2": "glm-5.3-flash",
+      "B1": "deepseek-v4.1-flash",
+      "B2": "glm-5.3-flash",
+      "T1": "deepseek-v4.1-flash",
+      "T2": "glm-5.3-flash",
+      "L1": "deepseek-v4.1-flash",
+      "R1": "deepseek-v4.1-flash",
+      "X1": "glm-5.3-flash",
+      "A1": "deepseek-v4.1-flash"
+    }
+  },
+  "scores": {
+    "total": 82.83333333333333,
+    "verdict": "PARTIAL",
+    "score_belongs_to": "tested_runtime_sha256"
+  },
+  "note": "documents_sha256 are hashes of the frozen working copies; public copies in validation/v2 were sanitized to remove internal paths/provider ids and therefore differ byte-for-byte. Runtime hashes are unaffected.",
+  "public_documents_sha256": {
+    "preregistration.md": "8693f59f73c3782cb2c60f427ad972c03de97534a6a68829ab6b2d3ab40c262d",
+    "holdout.md": "fc53bac23006e9c44f2ca539051134ac50cfaa5e78c13292f7637328180f1a41",
+    "tasks.md": "dc3b79c7ba8096e5b55d1961f8ed5874ee980962c536a207a5004b544ffba96c",
+    "boundary-prompts.md": "70a98c470ff6ce82a7e33667a18e45932c63bdc1a2311c32b92c822fb177f38e",
+    "boundary.md": "0e4ef2325262b242b4d7aa8082c6b05b008ae24b4ef0f62a2fc5fe587c653ee4",
+    "audit.md": "3dd7a604250713ee4bbc2d1673ad4a8481ba01da82023d51c2ae568d38797277",
+    "FIDELITY.md": "8fa9873e38236a59356d49bbf7f450de49a2d2443d8cdf15510e6652b4b35aca"
+  }
+}
