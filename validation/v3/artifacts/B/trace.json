@@ -1,0 +1,118 @@
+{
+  "task": "B",
+  "input": "inputs/bike_share_trips.csv",
+  "title": "Trips climbed to a July peak, then dipped in August",
+  "subtitle": "Hypothetical monthly trips for the fictional North Pier Bike Share \u00b7 Jan\u2013Aug 2025",
+  "rows": [
+    {
+      "month": "Jan",
+      "trips_thousands": 6.8
+    },
+    {
+      "month": "Feb",
+      "trips_thousands": 7.4
+    },
+    {
+      "month": "Mar",
+      "trips_thousands": 11.2
+    },
+    {
+      "month": "Apr",
+      "trips_thousands": 16.5
+    },
+    {
+      "month": "May",
+      "trips_thousands": 22.9
+    },
+    {
+      "month": "Jun",
+      "trips_thousands": 26.4
+    },
+    {
+      "month": "Jul",
+      "trips_thousands": 28.7
+    },
+    {
+      "month": "Aug",
+      "trips_thousands": 25.1
+    }
+  ],
+  "total_thousands": 145.0,
+  "peak": {
+    "month": "Jul",
+    "trips_thousands": 28.7
+  },
+  "y_axis": {
+    "min": 0,
+    "max": 37.31,
+    "top_tick": 32.0,
+    "ticks": [
+      0.0,
+      8.0,
+      16.0,
+      24.0,
+      32.0
+    ],
+    "unit": "thousands of trips"
+  },
+  "annotations": [
+    {
+      "kind": "peak_callout",
+      "target": "Jul",
+      "text": "July peak: 28.7 thousand trips",
+      "value_thousands": 28.7
+    },
+    {
+      "kind": "total_chip",
+      "text": "Jan\u2013Aug total: 145.0 thousand trips",
+      "value_thousands": 145.0,
+      "scope": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug"
+      ]
+    },
+    {
+      "kind": "dip_note",
+      "target": "Aug",
+      "reference": "Jul",
+      "text": "August dip: 3.6 thousand fewer trips than July",
+      "value_thousands": 25.1,
+      "drop_thousands": 3.6
+    }
+  ],
+  "x_axis": {
+    "label": "Month",
+    "categories": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug"
+    ]
+  },
+  "bar_baseline": 0,
+  "reveal_order": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug"
+  ],
+  "duration_s": 18.0,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "hold_annotated_s": 4.75
+}

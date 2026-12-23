@@ -1,0 +1,68 @@
+{
+  "kind": "animated_vertical_bars",
+  "input": "skills/3blue1brown-perspective/toolkit/charts/data/sample_monthly_sales.csv",
+  "rows": [
+    {
+      "x": "Jan",
+      "y": 42.0
+    },
+    {
+      "x": "Feb",
+      "y": 45.0
+    },
+    {
+      "x": "Mar",
+      "y": 48.0
+    },
+    {
+      "x": "Apr",
+      "y": 46.0
+    },
+    {
+      "x": "May",
+      "y": 53.0
+    },
+    {
+      "x": "Jun",
+      "y": 61.0
+    },
+    {
+      "x": "Jul",
+      "y": 58.0
+    },
+    {
+      "x": "Aug",
+      "y": 66.0
+    },
+    {
+      "x": "Sep",
+      "y": 72.0
+    },
+    {
+      "x": "Oct",
+      "y": 69.0
+    },
+    {
+      "x": "Nov",
+      "y": 81.0
+    },
+    {
+      "x": "Dec",
+      "y": 94.0
+    }
+  ],
+  "total": 735.0,
+  "peak": {
+    "x": "Dec",
+    "y": 94.0
+  },
+  "y_axis": {
+    "min": 0,
+    "unit": "USD thousands"
+  },
+  "annotations": [
+    "callout on Jun: June launch",
+    "total = 735"
+  ],
+  "duration_s": 16.0
+}

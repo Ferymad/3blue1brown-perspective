@@ -1,0 +1,44 @@
+name: toolkit-smoke
+
+# Optional, manual-only Linux smoke test for the visual toolkit. The main
+# validate workflow stays lightweight and does not install Manim/LaTeX.
+# This workflow was added on macOS and has not been exercised on a Linux
+# runner in the v1.2 session; treat it as a convenience, not a release gate.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  toolkit-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install system libraries and uv
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg pkg-config libcairo2-dev libpango1.0-dev
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Install toolkit without TeX (no-LaTeX smoke path)
+        env:
+          THREEB1B_SKIP_TINYTEX: "1"
+        run: bash skills/3blue1brown-perspective/toolkit/setup.sh
+      - name: Reference arithmetic
+        run: python3 skills/3blue1brown-perspective/toolkit/selfcheck.py
+      - name: Render and verify the no-LaTeX hello scene
+        run: python3 skills/3blue1brown-perspective/toolkit/render.py hello --quality low --out /tmp/3b1b-ci-out
+      - name: Render and verify a static chart
+        run: |
+          python3 skills/3blue1brown-perspective/toolkit/charts/chart.py --kind bar \
+            --data skills/3blue1brown-perspective/toolkit/charts/data/sample_monthly_sales.csv \
+            --x month --y revenue \
+            --title "Revenue climbed from 42 to 94 across the year" \
+            --subtitle "Illustrative monthly figures, not a real company" \
+            --xlabel Month --ylabel Revenue --unit "USD thousands" \
+            --highlight Jun --out /tmp/3b1b-ci-out/revenue.png
+          python3 skills/3blue1brown-perspective/toolkit/verify_render.py /tmp/3b1b-ci-out/revenue.png --expect-width 1920 --expect-height 1080

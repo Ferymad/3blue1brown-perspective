@@ -1,0 +1,72 @@
+{
+  "X01": {
+    "item": "E3",
+    "arm": "cand",
+    "source": "cand-e3.md"
+  },
+  "X02": {
+    "item": "E3",
+    "arm": "bare",
+    "source": "bare-e3.md"
+  },
+  "X03": {
+    "item": "E2",
+    "arm": "bare",
+    "source": "bare-e2.md"
+  },
+  "X04": {
+    "item": "E2",
+    "arm": "cand",
+    "source": "cand-e2.md"
+  },
+  "X05": {
+    "item": "E4",
+    "arm": "bare",
+    "source": "bare-e4.md"
+  },
+  "X06": {
+    "item": "E4",
+    "arm": "cand",
+    "source": "cand-e4.md"
+  },
+  "X07": {
+    "item": "E1",
+    "arm": "cand",
+    "source": "cand-e1.md"
+  },
+  "X08": {
+    "item": "E5",
+    "arm": "bare",
+    "source": "bare-e5.md"
+  },
+  "X09": {
+    "item": "E6",
+    "arm": "bare",
+    "source": "bare-e6.md"
+  },
+  "X10": {
+    "item": "E1",
+    "arm": "bare",
+    "source": "bare-e1.md"
+  },
+  "X11": {
+    "item": "E7",
+    "arm": "bare",
+    "source": "bare-e7.md"
+  },
+  "X12": {
+    "item": "E7",
+    "arm": "cand",
+    "source": "cand-e7.md"
+  },
+  "X13": {
+    "item": "E5",
+    "arm": "cand",
+    "source": "cand-e5.md"
+  },
+  "X14": {
+    "item": "E6",
+    "arm": "cand",
+    "source": "cand-e6.md"
+  }
+}

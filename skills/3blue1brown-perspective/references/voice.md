@@ -2,6 +2,8 @@
 
 Quotations below are verbatim from captured primary sources. Official-site and Substack prose is clean; spoken passages come from YouTube/Twitter captions or transcripts and have been lightly punctuated, with filler removed where marked **[lightly normalized]**. Do not tighten or invent wording beyond what is here.
 
+For the separate **teaching register** used when explaining a concept — openings, mid-stream definitions, predictions, admitted simplifications and endings — see `teaching-voice.md`. The anti-samples below still apply in teaching mode.
+
 ---
 
 ## Writing / essay voice — "quantity has never been the goal" (2025)

@@ -3,6 +3,15 @@
 internal/
 research-runs/
 tools/
+
+# Optional visual toolkit: local build/cache products are never committed.
+skills/3blue1brown-perspective/toolkit/.build/
+skills/3blue1brown-perspective/toolkit/.renders/
+skills/3blue1brown-perspective/toolkit/output/
+skills/3blue1brown-perspective/toolkit/media/
+skills/3blue1brown-perspective/toolkit/__pycache__/
+skills/3blue1brown-perspective/toolkit/**/__pycache__/
+.toolkit/
 *.local.md
 
 # OS / editor

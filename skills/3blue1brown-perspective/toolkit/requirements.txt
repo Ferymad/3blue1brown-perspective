@@ -1,0 +1,23 @@
+# Pinned, tested on macOS arm64 (Python 3.12.16) on 2026-12-22.
+# Manim Community Edition is deliberately used as the accessible local
+# equivalent; Grant's own videos repository imports 3b1b/manim (ManimGL),
+# which is a different library.  See references/toolkit.md.
+manim==0.19.0
+matplotlib==3.10.8
+numpy==2.5.5
+scipy==1.18.1
+pillow==13.0.0
+pycairo==1.29.2
+manimpango==0.7.1
+moderngl==5.13.0
+moderngl-window==3.1.1
+networkx==3.7
+pydub==0.25.1
+click==8.5.1
+rich==15.0.0
+svgelements==1.9.6
+skia-pathops==0.9.2
+tqdm==4.70.2
+screeninfo==0.9.0
+watchdog==7.1.1
+

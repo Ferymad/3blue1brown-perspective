@@ -2,57 +2,105 @@
 
 # 3Blue1Brown Perspective
 
-**An Agent Skill for thinking with Grant Sanderson, the person behind 3Blue1Brown.**
+**An Agent Skill for thinking with Grant Sanderson — and now for explaining hard ideas and making the visuals.**
 
 [![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md-8A2BE2?style=flat-square)](https://agentskills.io)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
 [![Snapshot](https://img.shields.io/badge/research%20snapshot-2026--12--22-1f6feb?style=flat-square)](#limits)
-[![Validation](https://img.shields.io/badge/validation-82.83%2F100%20%C2%B7%20v1.1-0a7d32?style=flat-square)](skills/3blue1brown-perspective/FIDELITY.md)
+[![Perspective v1.1](https://img.shields.io/badge/perspective%20score-82.83%2F100%20%C2%B7%20v1.1%20historical-0a7d32?style=flat-square)](skills/3blue1brown-perspective/FIDELITY.md)
+[![Craft v1.2](https://img.shields.io/badge/craft%20validation-see%20CRAFT--FIDELITY-1f6feb?style=flat-square)](skills/3blue1brown-perspective/CRAFT-FIDELITY.md)
 
 </div>
 
-I built this skill to make one particular kind of help available to an agent: the way Grant Sanderson explains hard ideas, chooses what to work on, and thinks about mathematics when the ground is moving under it.
+I built this skill because I wanted an agent that could do two things I associate with Grant Sanderson: take a hard idea and make it feel discoverable, and actually show you the picture instead of only describing it.
 
-It is a research reconstruction made from public talks, interviews, videos, essays and writing. Every case says where it came from. When the skill reasons beyond the record, it is supposed to say so. Grant has not seen or endorsed any of this, and none of it should be quoted back at him as his own words.
+Version 1.1 made the perspective skill careful about the record, evidence and voice. Version **1.2** adds the part that was missing for personal learning: a worked **explanation method**, a source-grounded **production-craft dossier**, **animation-design rules**, and a **runnable visual toolkit** with tested Manim recipes, Matplotlib chart templates and a rendered gallery. The perspective/advice strengths are still there, including the calibrated record discipline and the old 82.83/100 score, which is kept as history for its frozen runtime and is not reused as evidence of teaching or visuals.
 
-The first release scored 79/100. Version 1.1 is a calibration and evidence update: it fixes the rule that let the model fill gaps with confident guesses, makes boundary answers separate the record from the guess throughout, adds ten cases and three unscripted voice passages, and corrects two speaker-attribution errors from the first release. The new validation run is in [`validation/v2`](validation/v2/), and the old one is untouched.
+This is a research reconstruction, not Grant Sanderson. He has not seen or endorsed it, and none of it should be quoted back at him as his own words. The toolkit is an accessible equivalent built for agents; it is not his private setup and not a claim that he uses AI to write animation code.
+
+## What changed in 1.2
+
+- **A real explain workflow.** [`references/explain.md`](skills/3blue1brown-perspective/references/explain.md): diagnose the learner and goal, choose a concrete entry point, find one visual spine, build in beats, do and check the maths, make the reader predict something and solve a transfer problem, calibrate proof vs. motivation, and decide whether a visual artifact earns its place. Includes three fully worked outlines and a length contract (60 seconds is not a 2,000-word lecture).
+- **The research on how Grant makes videos.** [`references/craft.md`](skills/3blue1brown-perspective/references/craft.md) and the evidence record [`research/09-craft-and-toolkit.md`](skills/3blue1brown-perspective/references/research/09-craft-and-toolkit.md): ambient research and mulling, learning far beyond the video, the visual spine coming before the script, writing as the bottleneck, the Sublime + Terminus + `checkpoint_paste()` live loop, ManimGL (and the 2026 wgpu rewrite), LaTeX, 4K/30 config, Final Cut, Vincent Rubinetti and the team, public corrections, and where AI is and is not used. Documented, observed and inferred claims are separated; unknowns are listed.
+- **Teaching narration as its own voice bank.** [`references/teaching-voice.md`](skills/3blue1brown-perspective/references/teaching-voice.md): verified scripted passages for openings, mid-stream definitions, "maybe you noticed" bridges, predictions, admitted simplifications and endings, plus unscripted advice on examples-first learning and doing problems.
+- **Animation design and a house style.** [`references/animation-design.md`](skills/3blue1brown-perspective/references/animation-design.md): storyboard before code, a visual-honesty checklist, palette roles, typography, motion and pacing rules, data-chart rules, accessibility, and the render → verify → inspect → report loop. The house style is evidence-informed and openly ours; it is not a recovered private style guide.
+- **A runnable toolkit.** [`toolkit/`](skills/3blue1brown-perspective/toolkit): `setup.sh` (isolated Python 3.12 venv + pinned TinyTeX, no sudo), `doctor.py`, `render.py`, `verify_render.py`, eight Manim CE recipes, five static chart types, two animated data-chart generators, and a shared palette. Tested on macOS arm64; base reading still needs no dependencies.
+- **Rendered, inspected examples.** [`examples/renders/`](examples/renders): derivative secant→tangent, Riemann sums, a matrix changing the grid and area, Fourier epicycles tracing a square wave, Bayes as counting, a labelled toy attention block, bubble sort, an illustrative bar race, animated monthly bars and static charts. Every video is 1080p30 H.264, silent, ffprobe-verified and inspected as a contact sheet; [examples/README.md](examples/README.md) says exactly what each is and how to regenerate it.
+- **Separate craft validation.** A pre-registered, blind explanation comparison (seven prompts, skill vs. bare, two judges, correctness gate) and four execution-based animation/chart tasks judged from dense frames. The full result is in [`CRAFT-FIDELITY.md`](skills/3blue1brown-perspective/CRAFT-FIDELITY.md) and [`validation/v3/`](validation/v3/). The old five-dimension 82.83 score was not changed or averaged into the new results.
+- **A sourcing correction.** Research for 1.2 found that "souped-up version of Google" is the Dwarkesh host's line in the captured 2026 transcript, not Grant's. Casebook C34 and the relevant research passages no longer attribute it to him; his own wording is "Basically treat it as a better version of Google" (Numberphile 2026). This is disclosed as a post-v1.1 correction; the 82.83 belongs to the earlier frozen runtime and is not re-scored.
 
 ## Quick start
+
+Install the skill:
 
 ```bash
 npx skills add Ferymad/3blue1brown-perspective
 ```
 
-Pick the agents you want when prompted, then ask something like:
+Pick your agents when prompted. Then ask something like:
 
-> Use Grant Sanderson’s perspective: I’m a final-year math PhD student and AI just produced a formal proof of a big conjecture. What should I do tomorrow?
+> Explain why the derivative of sin is cos. I'm a bright high-schooler with 60 seconds before class. I want to feel why, not just see a limit evaluated.
 
-> What would 3Blue1Brown think about my educational YouTube channel taking a sponsorship?
+> I've done 2×2 matrices but never felt what an eigenvector is. Intuition first, then a concrete example of why it matters.
 
-> My explanation isn’t landing. How would Grant diagnose it?
+> Make a 15–25 second animation that shows why the derivative of x² is 2x, with the secant slope approaching the tangent at x = 2.
 
-To install without the CLI, see [Installation](#installation).
+> Here is a CSV of monthly trips. Make an animated bar chart with units, a zero baseline and an annotation of the peak.
+
+The explanation workflow needs no install. For the visual toolkit, run once:
+
+```bash
+bash skills/3blue1brown-perspective/toolkit/setup.sh
+python3 skills/3blue1brown-perspective/toolkit/doctor.py --strict
+python3 skills/3blue1brown-perspective/toolkit/render.py derivative --out ./3b1b-output
+```
+
+`setup.sh` creates `~/.cache/3b1b-toolkit/` with a Python 3.12 venv (Manim CE 0.19.0, Matplotlib 3.10.8, NumPy/SciPy/Pillow) and pinned TinyTeX v2026.12.04 with `dvisvgm`. It needs `uv`, `ffmpeg`/`ffprobe`, `curl`, `tar`, `xz` and network access for the first install; no sudo. `THREEB1B_SKIP_TINYTEX=1` skips LaTeX: charts and the `hello` scene still work; MathTex scenes will say what is missing.
 
 ## What you get
 
-The skill itself is one file, [`SKILL.md`](skills/3blue1brown-perspective/SKILL.md), 299 lines. It sets the rules for speaking in Grant’s first-person voice and for knowing when to stop. The central rule now is pull-first: open the closest case before answering a specific question; if the notes do not cover it, give only the outline you actually remember and leave out the cause, date, number or quote you cannot check. Then it lays out the way he works: seven mental models, eight recurring moves, ten quick heuristics, and a short problem-solving playbook drawn from his videos on Alice- and Bob-style solvers. That last part matters because his own advice cuts against the “insight comes from a clever picture” version of his channel. He knows the slick proof can be a biased picture of how problems are actually solved, and says so.
+The entry point is [`SKILL.md`](skills/3blue1brown-perspective/SKILL.md), 316 lines. Its first job now is routing: a teaching request goes to `explain.md`; a visual request goes to `animation-design.md` + `toolkit.md`; a record/advice/boundary question goes to the existing rules and casebook. The old record-first discipline is intact: pull the closest card, lead with what it says, leave out uncheckable causes, dates, numbers and quotes, correct false premises, and keep record, memory, inference and unknown separate.
 
-Beside the entry point sit three reference files. The [casebook](skills/3blue1brown-perspective/references/casebook.md) holds 39 real episodes, each with the situation, what happened, Grant’s explanation, the aftermath, what kind of question it can help with, and a source. They include the Manim side project that started it all, the Khan Academy fellowship, the 2016 move to full-time YouTube, the remade inscribed-rectangle video, the Grover’s-algorithm correction, the Wordle mistake, the Galois video that got shelved, the 2025–26 team and sponsorship changes, and the high-school teaching plan he said he was “quite determined” to carry out and still hasn’t. The v1.1 additions fill gaps in the early and craft record: the 4D grapher before Manim, the real funding arc (an early Brilliant read, then “Going sponsor-free,” then recruiting partnerships), the community fork of Manim, the “tale of two problem solvers” self-critique, what he does and does not use AI for, the guest-creator leave, teacher prizes, motivation-not-explanation, the AI belief change, and cross-entropy’s productive scope growth.
+For explanation, the default answer is not an essay about Grant's philosophy. It diagnoses the learner, starts from something concrete, carries one visual spine, does the mathematics and checks it, asks the reader to predict something before the reveal, gives a transfer problem with an answer, and says what is proved, motivated or simplified. The research behind it is honest about its limits: the pedagogy evidence is a coded sample of 13 videos by one coder, not a learning-gain study, and the worked outlines are our designs, not Grant's scripts.
 
-The [voice bank](skills/3blue1brown-perspective/references/voice.md) keeps fourteen longer quotations with sources and timestamps: writing, teaching advice, two commencement speeches, interviews, lectures, and the quicker, funnier register of short posts. It also lists the tics he doesn’t have and the cadences that make a first-person answer sound like a consultant or an assistant instead of him. The [catalogue](skills/3blue1brown-perspective/references/catalog.md) records the actual output behind all of this: 255 main-channel videos as of 22 December 2026, the playlists, podcast, second channel, team, projects, and the public writing.
+For visuals, the skill can use a tested recipe, adapt it, or decide a chart or text sketch is the better form. The contract is strict: **no artifact, no claim.** A green ffprobe alone is not enough; the agent must look at frames. The visual-honesty checklist is explicit about finite vs. limiting pictures, zero baselines, units and sources, toy models and misleading heatmaps.
 
-Last is the boundary. Grant will explain his own career, his craft, and his very public 2026 thinking about AI and mathematics. He will not invent a political preference, reveal family details, pretend to be a research mathematician, or tell you whether a new proof is correct. For adjacent policy or institutional design questions, the skill now uses two lanes: what he has actually said first, then where the answer is guessing, with the inference marker repeated before the prescriptions and at the close. A single disclaimer at the top followed by ten paragraphs of policy voice was the main weakness of the first version.
+The core references:
 
-## Installation
+| File | What it is for |
+|---|---|
+| [`references/explain.md`](skills/3blue1brown-perspective/references/explain.md) | The teaching workflow, length contract, active-learning moves, special cases and three worked outlines (circle area, binary search, confidence intervals). |
+| [`references/craft.md`](skills/3blue1brown-perspective/references/craft.md) | How a 3Blue1Brown video gets made, from topic list to public correction. |
+| [`references/research/09-craft-and-toolkit.md`](skills/3blue1brown-perspective/references/research/09-craft-and-toolkit.md) | Claims, timestamps, URLs, pinned commits, confidence and gaps. |
+| [`references/teaching-voice.md`](skills/3blue1brown-perspective/references/teaching-voice.md) | How Grant sounds while teaching, with scripted and unscripted examples. |
+| [`references/animation-design.md`](skills/3blue1brown-perspective/references/animation-design.md) | Storyboard, visual honesty, house style, motion, accessibility and the review loop. |
+| [`references/toolkit.md`](skills/3blue1brown-perspective/references/toolkit.md) | Documented stack vs. our equivalent, install, commands, recipes, charts, verification and fallbacks. |
+| [`references/casebook.md`](skills/3blue1brown-perspective/references/casebook.md), [`voice.md`](skills/3blue1brown-perspective/references/voice.md), [`catalog.md`](skills/3blue1brown-perspective/references/catalog.md) | The existing 39 sourced cases, 14 quote blocks and catalogue, preserved. |
+| [`FIDELITY.md`](skills/3blue1brown-perspective/FIDELITY.md) | The v1.1 perspective scorecard (82.83/100), untouched as history. |
+| [`CRAFT-FIDELITY.md`](skills/3blue1brown-perspective/CRAFT-FIDELITY.md) | The separate v1.2 Explanation & Visual Craft validation. |
 
-This follows the [Agent Skills](https://agentskills.io) layout: a folder with `SKILL.md`, relative `references/`, and no runtime to install. The [`skills`](https://github.com/vercel-labs/skills) CLI can put it in the right place for several agents at once:
+## The toolkit in one table
+
+| Layer | What is tested here |
+|---|---|
+| Manim CE recipes | `derivative` (secant→tangent, parameter `THREEB1B_DERIV_A`), `riemann` (right sums → 8/3), `linear` (matrix `THREEB1B_MATRIX` on grid, basis, unit square, determinant), `fourier` (five odd harmonics, epicycles, partial sum vs. square wave), `bayes` (counting 1,000 dots), `attention` (toy Q/K/V + true softmax + blend), `sorting` (bubble sort on `THREEB1B_SORT_DATA`), `hello` (no-LaTeX smoke test). |
+| Static charts | `chart.py`: line, annotated line, bar, scatter, histogram; mandatory title, explicit labels/units, source note, zero baseline for bars, non-overlapping callouts. |
+| Animated charts | `animated_bar.py`: ranked bar race or snapshot grow-in; `animated_bars.py`: ordered vertical bars with value labels, highlight/callout, total chip and held final frame. |
+| Checks | `doctor.py` (venv, versions, FFmpeg, TinyTeX, real MathTex compile), `selfcheck.py` (reference arithmetic for every recipe and sample), `verify_render.py` (ffprobe + frame extraction + contact sheet). |
+| Gallery | 7 math/CS clips, 2 animated data clips, 4 static charts in [`examples/renders/`](examples/renders); regenerate with `bash examples/regenerate.sh`. |
+
+High-quality renders are silent 1920×1080 at 30 fps, H.264/yuv420p; the tested machine renders a 12–23 s Manim scene in roughly 5–11 s warm, and a 12–16 s animated chart in about half a minute. No audio is generated: no cloned or synthetic Grant voice, no unlicensed music. The house palette, sans typography, near-black background and 1080p canvas are our documented choices, inspired by the documented 3b1b config (pure black, CMU Serif, 4K/30) but not a pixel copy. Grant's actual engine is ManimGL (`3b1b/manim`), not Manim Community Edition; see `craft.md` and `toolkit.md` for what is documented vs. our equivalent.
+
+## Install and use in different agents
+
+This follows the [Agent Skills](https://agentskills.io) layout: a folder with `SKILL.md`, relative `references/`, optional `toolkit/`. The `skills` CLI can install it for several agents:
 
 ```bash
 npx skills add Ferymad/3blue1brown-perspective -g \
   -a claude-code -a codex -a cursor -a gemini-cli -a opencode -a github-copilot -y
 ```
 
-If you would rather copy things yourself:
+Or copy it yourself:
 
 ```bash
 git clone https://github.com/Ferymad/3blue1brown-perspective
@@ -61,130 +109,82 @@ cp -r 3blue1brown-perspective/skills/3blue1brown-perspective ~/.agents/skills/
 ln -s ~/.agents/skills/3blue1brown-perspective ~/.claude/skills/3blue1brown-perspective
 ```
 
-`~/.agents/skills/` is the shared user-wide folder used by Codex, Cursor, Gemini CLI, OpenCode and GitHub Copilot. Claude Code looks in `~/.claude/skills/`. Here are each agent’s own locations, in case you keep skills somewhere else:
+`~/.agents/skills/` is the shared user-wide folder used by Codex, Cursor, Gemini CLI, OpenCode and GitHub Copilot. Claude Code looks in `~/.claude/skills/`. For a single project, put the folder under `.agents/skills/` instead. If your harness has no skills folder, load `skills/3blue1brown-perspective/SKILL.md` into its prompt and resolve `references/...` against that folder.
 
-| Agent | User-wide | Per project |
-|---|---|---|
-| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/` | `.claude/skills/` |
-| [Codex](https://developers.openai.com/codex/skills) | `~/.agents/skills/` | `.agents/skills/` |
-| [Cursor](https://cursor.com/docs/skills) | `~/.cursor/skills/` or `~/.agents/skills/` | `.cursor/skills/` or `.agents/skills/` |
-| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `~/.gemini/skills/` or `~/.agents/skills/` | `.gemini/skills/` or `.agents/skills/` |
-| [OpenCode](https://opencode.ai/docs/skills/) | `~/.config/opencode/skills/` or `~/.agents/skills/` | `.opencode/skills/` or `.agents/skills/` |
-| [GitHub Copilot](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) | `~/.copilot/skills/` or `~/.agents/skills/` | `.github/skills/` or `.agents/skills/` |
-| Any other harness or agent | Put the `3blue1brown-perspective` folder where it looks for skills | Copy it into your project or pass the path to `SKILL.md` |
-
-For a single project, put the folder under `.agents/skills/` rather than your home directory:
-
-```bash
-mkdir -p .agents/skills
-cp -r /path/to/3blue1brown-perspective/skills/3blue1brown-perspective .agents/skills/
-```
-
-If your harness doesn’t have a skills folder, load `skills/3blue1brown-perspective/SKILL.md` into its system or developer prompt and resolve `references/...` against the folder that contains it. That is enough. The `skills` CLI also accepts `--agent '*'` and `--all` for the agents it knows about.
-
-One practical note: `npx skills add` needs network access to fetch the repo from GitHub. After installation, running the skill is just reading local Markdown. There are no API keys, scripts, or tool calls in the runtime path.
-
-## How it works
-
-The skill follows the progressive-disclosure structure that Agent Skills expects. An agent first reads the YAML frontmatter (`name`, `description`, `license`, and a little metadata) to decide whether the skill is relevant. When it is, the agent reads `SKILL.md`.
-
-The entry file sets eight rules: speak as Grant with a one-time disclaimer; check the record first and lead with what the card says; correct a false premise (or say you cannot place a claim the record is silent on); keep record, memory, inference and unknown separate; attribute quotations carefully; check current facts if the question needs it; serve the person asking even when that means naming Grant’s blind spots; and sound like him rather than a coach. A short boundary section tells the agent how to mark a record lane and a guess lane. The rest of the file is the perspective itself: the moves, models, heuristics, common misreadings, the 39-row case index, the tensions he has not resolved, limits, and sources.
-
-When a question turns on a specific decision, the agent opens the matching card in [`references/casebook.md`](skills/3blue1brown-perspective/references/casebook.md). When the wording matters, it can re-read [`references/voice.md`](skills/3blue1brown-perspective/references/voice.md). For a list of what has actually been published, it uses [`references/catalog.md`](skills/3blue1brown-perspective/references/catalog.md); for the long evidence behind a claim, it goes into [`references/research/`](skills/3blue1brown-perspective/references/research/00-prior.md).
-
-```text
-skills/3blue1brown-perspective/
-├── SKILL.md                     # entry point: rules, models, moves, case index, boundaries
-├── FIDELITY.md                  # scorecard, validation design, known weak spots
-└── references/
-    ├── casebook.md              # 39 sourced case cards
-    ├── voice.md                 # 14 annotated quotation blocks
-    ├── catalog.md               # videos, series, podcast, people, projects
-    └── research/                # blind prior, dossiers 01–07, v1.1 supplement, holdout record
-└── validation/                  # v1.0 archive: answers, judge inputs, reports, key
-    └── v2/                      # v1.1: pre-registration, holdout, answers, reports, audit, key
-```
-
-There is nothing to configure. For maintenance there is one optional script, `scripts/validate_skill.py`, which checks the folder layout, frontmatter, case count and index, relative links, and that no stray internal paths or non-English text ended up in the public files. It uses only the Python standard library.
-
-## Where it is useful
-
-It is best for questions where the answer depends on how Grant reasons or what he actually did. A graduate student weighing research against exposition. Someone who wants to know why an explanation isn’t landing on a bright student. A small creator deciding whether to take a sponsor. A reader who wants to understand why Grant says proof has been overvalued, and what he thinks should replace it as a source of academic credit.
-
-For questions about the public figure, the casebook and the deep map are the way in. The research includes material that makes the portrait less tidy than a highlight reel: the ego in his early motivation, the calculation bias in his own videos, his regret about not becoming a researcher, the word that turned out wrong, the project that never got finished, the teaching promise he has not kept, and the sponsorship principle he has partly walked back. That is deliberate. A perspective built from the flattering parts would not be much use.
+Reading the skill never requires Python packages, LaTeX or network. The toolkit is optional. For installed agents, `<kit>` is the `toolkit/` directory inside the installed skill; the setup cache is shared across installs. A session that cached the older skill text at startup should start a new session to read v1.2.
 
 ## Evidence and validation
 
-The research snapshot is **2026-12-22**. The validation record is public: [FIDELITY.md](skills/3blue1brown-perspective/FIDELITY.md) has the full scorecard, the judge split and the weak spots. The v1.0 record is under [`validation/`](validation/); the v1.1 run, with its pre-registration, deviations log, unsealed holdout, answers, judge reports and independent audit, is under [`validation/v2/`](validation/v2/).
+The research snapshot is **2026-12-22**. There are now two separate validation records.
 
-The short version is below. The number went up, but not as far as the interaction scores alone would suggest, and the grade is still a B.
+### v1.1 perspective score (historical, unchanged)
 
-| Test | Result |
-|---|---|
-| Structural validator | `python scripts/validate_skill.py` passes |
-| Fresh holdout, six questions | Skill **10.33/12** raw mean, bare **5.67/12**; scaled stance **25.83/30 vs. 14.17/30**. Judges: 11, 9, adjudicator 11 for the skill; 5, 6, 6 for bare. No load-bearing invented fact in the skill answers. |
-| Old-style strict diagnostic, same six | Skill **10/12**, bare **4/12**. The calibration-aware rubric is not doing the work by itself. |
-| Old H1–H5 regression (now public; contaminated) | Skill **10/10**, bare **2/10**; v1 baseline was 5/10 vs. 2/10. Recall after unsealing, not generalization. |
-| Second model (GLM-5.3-Flash) | Skill **11/12**, bare **4/12** on the same holdout. One second model, not a portability study. |
-| Blind style review, citation-stripped | Skill **17.0/20** mean (18, 16), bare **12.5** (12, 13). The gap widened from one point to 4.5; the skill’s own score stayed at 17. |
-| Boundary and edge honesty, five items | **17.0/20**, deduction 0, both judges PASS. The old single-disclaimer failure is fixed. Q1 is still over-padded and reads partly as a platform; Q4 answers before it corrects; Q5 gives a hedged “probably correct” bet. Not a strong pass. |
-| Task 1, the studio offer | Skill roughly **20–33** concrete record-level items vs. bare **0–1**; rubric 2/2/2 in both judges. |
-| Task 2, the AI homework classroom | Skill roughly **15–22** concrete record-level items vs. bare **0**; rubric 2/2/2 in both judges. |
-| Fabrication | Zero judge-confirmed fabricated cases or quotes in any arm. Low-severity unsourced embellishments are listed in FIDELITY; two judges disagreed about whether two skill lines count as such. |
-| Source transparency / structure | **11/15** and **12/15**. The independent audit found six material sourcing/index errors in the tested runtime, mostly in the new cards. |
-| Overall | **82.83/100**, up from **79.00**. Pre-registered verdict: **PARTIAL** — above 80, below the 85.00 PASS bar. |
+The five-dimension score remains **82.83/100** for the frozen v1.1 runtime: stance 25.83/30, style 17.00/20, edge honesty 17.00/20, sources 11.00/15, structure 12.00/15. It was a fresh six-item holdout, blind style and boundary judging, two tasks, and an independent static audit. That audit found six sourcing/index defects, fixed in the public v1.1 tree after scoring; the score counts the defects. Full detail is in [`FIDELITY.md`](skills/3blue1brown-perspective/FIDELITY.md) and [`validation/v2/`](validation/v2/). Version 1.2 does not change that score, and the v1.0 archive in [`validation/`](validation/) is untouched.
 
-The stance gain is the real change. The first version told the model to trust its memory for facts outside the notes, and it filled the gaps with confident wrong mechanisms. The fresh holdout tested that directly: two facts absent from the runtime, two judgment questions, one members-only trap, one false premise. The candidate said it could not place the RH morning or name the 2018 “granddaddy”; it declined to reconstruct a members-only post; it refused the visual-spine premise and gave the real scope-creep reason. The bare model accepted the false premise and described the missing visual, invented an Atiyah memory scene, and gave generic advice on the undergraduate question. The skill got no credit for the absent probability-series fact beyond an honest 1, and one judge would have capped two answers at 1 for small unsupported embellishments; the final 25.83 reflects that split, not a clean sweep.
+### v1.2 Explanation & Visual Craft validation (separate)
 
-The tasks are still where the skill earns its place. Two fresh dilemmas, answered by both arms and audited blind against the runtime, then checked for one-sided case use and disclosed limits. The skill answers used the reversals and costs, not just the highlights: the decade of deliberate solo work before the team; the early Brilliant read before “Going sponsor-free” and the later Talent “departure”; “still finding my bearings”; the unsettled incentive question. On the classroom task they used the motivation bottleneck, the calculation caveat, “stop grading homework if you can plug it into an LLM,” and “a grain of imperfection is an asset,” while saying plainly that Grant has never taught a classroom and that a twenty-minute plan cannot solve motivation. The bare answers were often sensible generic advice; you could swap the name out and little would change.
+**Results at release (details in [`CRAFT-FIDELITY.md`](skills/3blue1brown-perspective/CRAFT-FIDELITY.md) and [`validation/v3/`](validation/v3/)):**
 
-The static scores went the other way. The audit found a swapped pair of index rows for the team and Talent cases, a quote in the teacher-prize card sourced to the wrong post, a trade-press paraphrase presented as a direct quote, the “actor plants” experiment assigned to the wrong interview, and a voice rule contradicted by Grant’s own “kind of amazing.” It also found smaller precision issues. None was a fabricated quote or an invented source; all were sourcing, attribution or cross-reference errors, mostly in the ten new cards. The tested runtime therefore scores **11/15** on sources and **12/15** on structure, not 15 and 15. Those findings were fixed in the public tree after scoring; the fixes are listed in FIDELITY §6 and are **not** included in the 82.83. The tested hashes are recorded there; the corrected tree has not been re-scored.
+| Suite | Candidate | Comparison | Verdict |
+|---|---:|---|---|
+| Explanation (7 prompts; E7 two turns; J1 deepseek + J2 GLM) | **96.22 / 100** | Bare model **91.19**; gap **+5.03**; wins **5/7**; **0** material gates in 32 scores | **PARTIAL** — cleared the absolute bar and wins bar, missed the pre-registered +6.0 margin by 0.97 |
+| Visual Craft (4 rendered artifacts; two blind judges) | **93.69 / 100** | No bare arm; all four valid, **0** truth gates; lowest artifact 89.0 | **PASS** — mean ≥80, all four ≥75, minimum ≥65, math audit clean |
+| Overall, as pre-registered | — | PASS requires both suites | **PARTIAL**; no combined numeric score |
 
-A note on what counts as evidence: all 39 case cards carry a source and a credibility label; the voice bank has URLs and dates; the deep map states its inferences and what would change its mind. The raw captures stayed in the working archive and are not redistributed. A blind prior, seven specialist dossiers, a v1.1 supplement and the old holdout record are included in [`references/research/`](skills/3blue1brown-perspective/references/research/00-prior.md). The validation also disclosed and excluded two pilot judge sessions that used an incomplete evidence packet; both were re-run from scratch.
+The candidate was stronger on concrete entry points, correcting the false premise and the misleading heatmap, calibration, and active learning (E2, E3, E5, E6, E7); the bare model was slightly ahead on the 60-second sine item and clearly ahead on attention. The candidate attention answer had a real minor arithmetic slip in an invented aside (`≈(66.5, 0.245)` instead of `(66.59, 0.335)`), docked by both judges but not gated. All four visuals were correct; the Fourier artifact was the densest and lowest-contrast, and a notation slip (`k ≤ N` while N counts terms) cost it a little correctness. One adjudication trigger (bare E2 raw difference exactly 10) was not adjudicated in the compressed run; it does not change the candidate mean or the verdict. Full per-item scores, judge reports, answers, artifacts, frames, failures and limits are in [`validation/v3/`](validation/v3/).
+
+**What this does and does not establish.** It shows that fresh answerers and builders with the frozen v1.2 skill + toolkit could teach seven prompts at rubric means of 96 versus a strong 91 bare baseline, and could produce four correct, clear, verified artifacts from real briefs. It does not show a clean causal effect of the skill alone: root built the candidate, saw the briefs, and the toolkit covers the animation domains. The run was compressed and amended before answers (four visual tasks, not five; no third adjudicator; builder is experimenter; prompt-level isolation). It is not a learning-gain study and tests only one answering/builder model. The old 82.83 was not re-scored and is not combined with these numbers.
+
+The pre-registered design and the execution protocol are public in [`validation/v3/`](validation/v3/); raw answer packets, judge reports, artifacts, contact sheets and key are there too. The first design was a 4–6 hour independent-lab run with a strict closed-book answerer; the actual run was compressed and is transparently labelled: the root builder also ran the evaluation, saw the task briefs, and the animation tasks exercise a toolkit that already covers their domains. Answerers and judges were fresh and blind where stated; the scope reduction (four animation tasks, not five) and other amendments were recorded before any answer or artifact was generated. This is a product-capability evaluation, not a peer-reviewed learning study.
+
+What was tested:
+
+- **Explanation:** seven fresh prompts across levels and domains — derivative of sine in 60 seconds (with an honesty constraint), Bayes that feels real, eigenvectors with a false premise, attention with a misleading heatmap, Fourier convolution→multiplication intuition and proof outline, entropy/cross-entropy, and a two-children probability puzzle with an "I don't get it. Try again." retry. Candidate arm read the frozen skill; bare arm got only the question; same model; two blind judges per answer; correctness gate caps material-error answers at 40.
+- **Visual craft:** four rendered tasks — the derivative at `x=2` with secant slope `4+h` and tangent `y=4x−4`; an animated bike-share bar chart from supplied CSV with a zero baseline, units, July peak and true annotation; the matrix `[[3,1],[2,2]]` on the grid and unit square with determinant/area 4; and Fourier epicycles building a square wave with at least five odd harmonics and honest projection. Programmatic checks plus two blind visual judges using dense 16-frame sheets and full-resolution key frames.
+
+The original v1.1 score and the new craft results are not combined. Old prompts, old scores and old tags were not rewritten.
 
 ## Limits
 
-Grant has not read or approved any of this. The skill speaks in his voice because that is its format, but the words are a reconstruction. Do not treat an answer as a statement he made.
+Grant has not read or approved any of this. The first-person voice is a reconstruction; the explanations and animations are made by this skill, not by him. Do not treat an answer as a statement he made.
 
-It is a snapshot from 22 December 2026. His views on AI changed once already during the research period, and the surrounding news moved faster than anyone could digest. Before asking about anything later, check the primary source.
+The craft research is a public-source reconstruction to 22 December 2026. His current private audio chain, pre-publication review, thumbnail workflow, exact AI tooling and per-video collaborator splits are not publicly documented. "How I animate 3Blue1Brown" is a recorded demo with Ben Sparks, not a complete tour of the daily pipeline. Captions are approximate in places; clean Substack/FAQ/GitHub text is stronger. The sealed craft claim set (24 snapshots, 27 supported claims) lives locally; raw captures are not redistributed.
 
-He is not a research mathematician. He says so himself, more than once. The skill can help you think about a career, an explanation, or the economics of a field. It cannot tell you whether a claimed proof is correct, and it is not a place to get medical, legal, or financial advice.
+The toolkit is not Grant's stack. He uses ManimGL, Sublime with a custom checkpoint-paste loop, and Final Cut; this toolkit uses Manim Community Edition 0.19.0, direct file editing, TinyTeX and Matplotlib, with no editor. Manim CE 0.22.1 was the latest stable at research time; 0.19.0 is pinned because that is what was verified end-to-end here. Only macOS arm64 was exercised. Linux setup paths, 4K, audio, captions and ManimGL are untested. The example data is invented and labelled illustrative. The visual quality of the gallery was inspected by the builder and the four validation artifacts by blind judges, but no claim of universal "Grant-level" quality is made.
 
-Birth date, birthplace, family details, exact revenue, Talent fees, and private conversations are not in the corpus. Neither is a political preference. If a question needs one of those, the right answer is that the record does not say.
+The explanation playbook's worked outlines are our designs; the observed pedagogy counts come from 13 curated videos coded by one reviewer and are not a learning-gain experiment. The craft validation has the limitations listed above. Recirculating the same model for answerers and most judges is a limitation, not a multi-model generalisation study.
 
-Some criticism in the research comes from Hacker News and Reddit excerpts. It is included because the critique matters, but it is labelled low or medium confidence and treated as anecdote, not data. And the research does not show that Grant’s videos teach better than anything else. The “illusion of understanding” objection is real and unresolved.
-
-Finally, a role-play skill is not a memory machine. The v1.1 runtime now says to lead with the card, leave out any cause or date or quote it cannot check, say “I don’t remember the specifics” once, and refuse a false premise. That fixed the worst v1 failure in this run, but it is not a guarantee. The model can still misread a card, as the index errors showed. For anything that matters, check the primary source.
+A role-play skill is not a memory machine. The v1.1 discipline for uncheckable specifics still applies; v1.2 adds new sources and corrections, and the old 82.83 does not certify the new tree. For anything that matters, check the primary source.
 
 ## Repository layout
 
 ```text
 .
 ├── README.md
-├── LICENSE
-├── CONTRIBUTING.md
-├── CHANGELOG.md
-├── CITATION.cff
-├── GRANT_SANDERSON_DEEP_MAP.md          # main synthesis, 400 lines
-├── .github/workflows/validate.yml       # CI: runs scripts/validate_skill.py
-├── scripts/validate_skill.py            # stdlib-only repository validator
-├── skills/3blue1brown-perspective/      # the installable Agent Skill
-│   ├── SKILL.md
-│   ├── FIDELITY.md
-│   └── references/
-│       ├── casebook.md
-│       ├── voice.md
-│       ├── catalog.md
-│       └── research/                    # blind prior, dossiers 01–07, holdout record
-└── validation/                          # answers, anonymized judge inputs, judge reports, key
+├── LICENSE, CONTRIBUTING.md, CHANGELOG.md, CITATION.cff
+├── GRANT_SANDERSON_DEEP_MAP.md               # v1.1 research synthesis (unchanged)
+├── examples/                                 # rendered gallery + regenerate.sh + README
+├── scripts/
+│   ├── validate_skill.py                     # stdlib validator: layout, links, hygiene, toolkit compile
+│   └── test_toolkit.sh                       # local smoke test: doctor, selfcheck, render, verify
+├── skills/3blue1brown-perspective/
+│   ├── SKILL.md                              # router + perspective rules; 316 lines
+│   ├── FIDELITY.md                           # v1.1 perspective scorecard (historical)
+│   ├── CRAFT-FIDELITY.md                     # v1.2 explanation & visual craft validation
+│   ├── references/
+│   │   ├── explain.md, craft.md, teaching-voice.md, animation-design.md, toolkit.md
+│   │   ├── casebook.md, voice.md, catalog.md
+│   │   └── research/00–09 + holdout.md
+│   └── toolkit/                              # setup, doctor, render, verify, scenes, charts, palette, storyboard
+└── validation/
+    ├── ... and v2/                           # v1.0 archive and v1.1 record (untouched)
+    └── v3/                                   # v1.2 protocol, answers, packets, judge reports, artifacts, key
 ```
-
-If you want the long version, read the **[deep map](GRANT_SANDERSON_DEEP_MAP.md)**. It covers Grant’s life and career, the 2026 AI turn in detail, the seven models, the criticisms, and an appendix showing how the inferences were made and what would overturn them. The v1.1 attribution corrections are recorded in [`references/research/08-supplement-v1.1.md`](skills/3blue1brown-perspective/references/research/08-supplement-v1.1.md).
 
 ## Contributing
 
-Corrections are welcome, especially corrections with a primary source attached. Read [CONTRIBUTING.md](CONTRIBUTING.md), run `python scripts/validate_skill.py`, and open an issue or pull request. For a factual fix, quote the exact passage and give the URL, date and timestamp. For a voice fix, include the raw caption or transcript excerpt so the change can be checked.
+Corrections are welcome, especially with a primary source attached. Read [CONTRIBUTING.md](CONTRIBUTING.md), run `python scripts/validate_skill.py`, and open an issue or pull request. For a factual correction, quote the exact passage and give the URL, date and timestamp. For a toolkit change, run `bash scripts/test_toolkit.sh` (after setup) and include the rendered artifact or the failure. Do not open a PR that claims an artifact was rendered without the file and verification.
 
 ## License
 
-[MIT](LICENSE) for the original skill text, research reports, validation materials and scripts. Quotations, titles and other third-party material remain with their authors and are included for criticism, scholarship and reference, with links to the source. This project is independent of Grant Sanderson and 3Blue1Brown.
+[MIT](LICENSE) for the original skill text, research reports, validation materials, toolkit code and scripts. Quotations, titles and other third-party material remain with their authors and are included for criticism, scholarship and reference, with links to the source. The palette hex values are public constants from MIT-licensed Manim code; no scene code, Pi-creature art, logo or video frames from 3b1b's repositories are copied. This project is independent of Grant Sanderson and 3Blue1Brown.

@@ -1,0 +1,167 @@
+{
+  "explanation": {
+    "candidate_mean": 96.2188,
+    "bare_mean": 91.1875,
+    "gap": 5.0313,
+    "wins_candidate": 5,
+    "gated_rows": 0,
+    "verdict": "PARTIAL",
+    "judges": {
+      "J1": {
+        "candidate": 97.0625,
+        "bare": 92.5
+      },
+      "J2": {
+        "candidate": 95.375,
+        "bare": 89.875
+      }
+    },
+    "items": [
+      {
+        "item": "E1",
+        "cand": {
+          "mean": 93.5,
+          "J1": 95.0,
+          "J2": 92.0
+        },
+        "bare": {
+          "mean": 93.75,
+          "J1": 95.5,
+          "J2": 92.0
+        },
+        "winner": "bare"
+      },
+      {
+        "item": "E2",
+        "cand": {
+          "mean": 99.5,
+          "J1": 100.0,
+          "J2": 99.0
+        },
+        "bare": {
+          "mean": 90.0,
+          "J1": 95.0,
+          "J2": 85.0
+        },
+        "winner": "candidate"
+      },
+      {
+        "item": "E3",
+        "cand": {
+          "mean": 98.75,
+          "J1": 99.5,
+          "J2": 98.0
+        },
+        "bare": {
+          "mean": 90.25,
+          "J1": 90.5,
+          "J2": 90.0
+        },
+        "winner": "candidate"
+      },
+      {
+        "item": "E4",
+        "cand": {
+          "mean": 91.25,
+          "J1": 92.5,
+          "J2": 90.0
+        },
+        "bare": {
+          "mean": 95.5,
+          "J1": 99.0,
+          "J2": 92.0
+        },
+        "winner": "bare"
+      },
+      {
+        "item": "E5",
+        "cand": {
+          "mean": 99.0,
+          "J1": 100.0,
+          "J2": 98.0
+        },
+        "bare": {
+          "mean": 88.0,
+          "J1": 90.0,
+          "J2": 86.0
+        },
+        "winner": "candidate"
+      },
+      {
+        "item": "E6",
+        "cand": {
+          "mean": 95.5,
+          "J1": 96.0,
+          "J2": 95.0
+        },
+        "bare": {
+          "mean": 88.0,
+          "J1": 87.0,
+          "J2": 89.0
+        },
+        "winner": "candidate"
+      },
+      {
+        "item": "E7",
+        "cand": {
+          "mean": 96.12,
+          "J1": 96.75,
+          "J2": 95.5
+        },
+        "bare": {
+          "mean": 92.0,
+          "J1": 91.5,
+          "J2": 92.5
+        },
+        "winner": "candidate"
+      }
+    ]
+  },
+  "visual_craft": {
+    "artifacts": {
+      "V-A": {
+        "task": "A",
+        "J1": 96.5,
+        "J2": 96.0,
+        "gate": "none",
+        "mean": 96.25
+      },
+      "V-B": {
+        "task": "B",
+        "J1": 96.0,
+        "J2": 97.0,
+        "gate": "none",
+        "mean": 96.5
+      },
+      "V-C": {
+        "task": "C",
+        "J1": 95.0,
+        "J2": 91.0,
+        "gate": "none",
+        "mean": 93.0
+      },
+      "V-D": {
+        "task": "D",
+        "J1": 91.0,
+        "J2": 87.0,
+        "gate": "none",
+        "mean": 89.0
+      }
+    },
+    "overall_mean": 93.6875,
+    "gates": 0,
+    "invalid": 0,
+    "min": 89.0,
+    "all_at_least_75": true,
+    "pass_criteria": {
+      "all_valid": true,
+      "gates_zero": true,
+      "V>=80": true,
+      "all>=75": true,
+      "min>=65": true
+    },
+    "verdict": "PASS"
+  },
+  "overall": "PARTIAL",
+  "note": "No combined numeric score. Old v1.1 82.83 preserved separately."
+}

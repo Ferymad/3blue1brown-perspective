@@ -28,7 +28,10 @@ INTERNAL_MARKERS = [
     "/Users/",
     "/home/",
     "file://",
+    "internal/",
+    "research-runs/",
 ]
+BANNED_TERMS = re.compile(r"\b(?:huashu|nuwa)\b", re.I)
 FRONTMATTER = re.compile(r"\A---\s*\n(.*?)\n---\s*\n", re.S)
 MD_LINK = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
 
@@ -74,11 +77,11 @@ def public_text_files() -> list[Path]:
         p = ROOT / name
         if p.exists():
             files.append(p)
-    for base in ["skills", "validation", ".github"]:
+    for base in ["skills", "validation", ".github", "examples"]:
         d = ROOT / base
         if d.exists():
             for p in sorted(d.rglob("*")):
-                if p.is_file() and p.suffix.lower() in {".md", ".yml", ".yaml", ".txt", ".json"}:
+                if p.is_file() and p.suffix.lower() in {".md", ".yml", ".yaml", ".txt", ".json", ".py", ".sh", ".cff", ".csv"}:
                     files.append(p)
     return files
 
@@ -126,6 +129,27 @@ def main() -> int:
     ]
     for n in ["00-prior.md", "01-writings.md", "02-conversations.md", "03-expression-dna.md", "04-external-views.md", "05-decisions.md", "06-timeline.md", "07-catalog.md", "08-supplement-v1.1.md", "holdout.md"]:
         required.append(SKILL_DIR / "references" / "research" / n)
+    for n in ["explain.md", "craft.md", "animation-design.md", "toolkit.md", "teaching-voice.md", "research/09-craft-and-toolkit.md"]:
+        required.append(SKILL_DIR / "references" / n)
+    required.append(SKILL_DIR / "CRAFT-FIDELITY.md")
+    toolkit = SKILL_DIR / "toolkit"
+    for n in ["README.md", "setup.sh", "requirements.txt", "doctor.py", "render.py", "verify_render.py", "selfcheck.py", "style/storyboard-template.md"]:
+        required.append(toolkit / n)
+    for n in ["derivative.py", "riemann.py", "linear_transform.py", "fourier.py", "bayes.py", "attention.py", "sorting.py", "hello.py"]:
+        required.append(toolkit / "scenes" / n)
+    for n in ["chart.py", "animated_bar.py", "animated_bars.py", "theme.py"]:
+        required.append(toolkit / "charts" / n)
+    for n in ["sample_monthly_sales.csv", "sample_developer_share.csv", "sample_study_hours.csv"]:
+        required.append(toolkit / "charts" / "data" / n)
+    required.append(ROOT / "examples" / "README.md")
+    required.append(ROOT / "scripts" / "test_toolkit.sh")
+    for n in ["README.md", "PROTOCOL.md", "scores.json", "KEY.json"]:
+        required.append(ROOT / "validation" / "v3" / n)
+    for n in ["A", "B", "C", "D"]:
+        required.append(ROOT / "validation" / "v3" / "artifacts" / n / "artifact.mp4")
+        required.append(ROOT / "validation" / "v3" / "artifacts" / n / "contact-16.jpg")
+    for n in ["explanation-J1-1.md", "explanation-J1-2.md", "explanation-J1-3.md", "explanation-J2-1.md", "explanation-J2-2.md", "explanation-J2-3.md", "visual-J1-1.md", "visual-J1-2.md", "visual-J2-1.md", "visual-J2-2.md"]:
+        required.append(ROOT / "validation" / "v3" / "judges" / n)
     for p in required:
         if not p.exists():
             fail(errors, f"missing required file: {p.relative_to(ROOT)}")
@@ -149,14 +173,76 @@ def main() -> int:
             fail(errors, f"description must be 1..1024 chars (got {len(desc)})")
         if "license" not in fm and "license" not in " ".join(fm.keys()):
             fail(errors, "frontmatter missing license")
+        if fm.get("metadata.version") != "1.2.0":
+            fail(errors, f"frontmatter metadata.version must be 1.2.0 (got {fm.get('metadata.version')!r})")
         checks.append(f"frontmatter valid (name={name}, description={len(desc)} chars, license={fm.get('license', '?')})")
 
     # 3. Size / progressive disclosure
     lines = skill_text.splitlines()
-    if len(lines) > 500:
-        fail(errors, f"SKILL.md is {len(lines)} lines; keep the entry point under 500")
+    if len(lines) > 350:
+        fail(errors, f"SKILL.md is {len(lines)} lines; keep the entry point at or under 350")
     else:
         checks.append(f"SKILL.md compact ({len(lines)} lines)")
+
+    # 3b. v1.2 craft references and runnable toolkit static checks.
+    new_refs = {
+        "references/explain.md": ["diagnose", "visual spine", "practice"],
+        "references/craft.md": ["visual spine", "How I animate", "Not publicly documented"],
+        "references/animation-design.md": ["Storyboard", "Visual honesty", "Silent by default"],
+        "references/toolkit.md": ["setup.sh", "verify_render.py", "animated_bars.py"],
+        "references/teaching-voice.md": ["scripted", "Unscripted"],
+        "references/research/09-craft-and-toolkit.md": ["Documented", "Observed", "Inference"],
+        "CRAFT-FIDELITY.md": ["Explanation", "Visual", "82.83"],
+    }
+    for rel, needles in new_refs.items():
+        p = SKILL_DIR / rel
+        if p.exists():
+            text = p.read_text(encoding="utf-8")
+            missing = [n for n in needles if n.lower() not in text.lower()]
+            if missing:
+                fail(errors, f"{rel}: missing expected content markers {missing}")
+    checks.append(f"v1.2 references present ({len(new_refs)})")
+
+    py_files = sorted(toolkit.rglob("*.py"))
+    compile_errors = []
+    for p in py_files:
+        try:
+            compile(p.read_text(encoding="utf-8"), str(p), "exec")
+        except SyntaxError as exc:
+            compile_errors.append(f"{p.relative_to(ROOT)}: {exc}")
+    if compile_errors:
+        for e in compile_errors:
+            fail(errors, f"toolkit syntax error: {e}")
+    else:
+        checks.append(f"toolkit Python compiles ({len(py_files)} files)")
+    req = (toolkit / "requirements.txt").read_text(encoding="utf-8")
+    for pin in ["manim==0.19.0", "matplotlib==3.10.8"]:
+        if pin not in req:
+            fail(errors, f"toolkit requirements missing pin {pin}")
+    setup_text = (toolkit / "setup.sh").read_text(encoding="utf-8")
+    for marker in ["TinyTeX", "uv venv", "tlmgr install dvisvgm"]:
+        if marker not in setup_text:
+            fail(errors, f"toolkit setup.sh missing expected step: {marker}")
+    checks.append("toolkit pins and setup steps present")
+
+    # 3c. v1.2 craft results must match the public run record.
+    import json as _json
+    craft_text = (SKILL_DIR / "CRAFT-FIDELITY.md").read_text(encoding="utf-8")
+    for needle in ["96.22", "91.19", "93.69", "PARTIAL", "PASS"]:
+        if needle not in craft_text:
+            fail(errors, f"CRAFT-FIDELITY.md missing result marker {needle!r}")
+    scores_path = ROOT / "validation" / "v3" / "scores.json"
+    if scores_path.exists():
+        scores = _json.loads(scores_path.read_text(encoding="utf-8"))
+        exp = scores.get("explanation", {})
+        vis = scores.get("visual_craft", {})
+        if round(exp.get("candidate_mean", 0), 2) != 96.22 or round(exp.get("bare_mean", 0), 2) != 91.19 or exp.get("verdict") != "PARTIAL":
+            fail(errors, "scores.json explanation record does not match CRAFT-FIDELITY (96.22 vs 91.19, PARTIAL)")
+        if round(vis.get("overall_mean", 0), 2) != 93.69 or vis.get("verdict") != "PASS":
+            fail(errors, "scores.json visual record does not match CRAFT-FIDELITY (93.69, PASS)")
+        if scores.get("overall") != "PARTIAL":
+            fail(errors, "scores.json overall verdict must be PARTIAL (PASS requires both suites)")
+    checks.append("craft results consistent across CRAFT-FIDELITY.md and validation/v3/scores.json")
 
     # 4. Structure of SKILL.md
     def section(title_fragment: str) -> str:
@@ -199,6 +285,9 @@ def main() -> int:
         for marker in INTERNAL_MARKERS:
             if marker in text:
                 fail(errors, f"{f.relative_to(ROOT)}: contains internal marker {marker!r}")
+        banned = BANNED_TERMS.findall(text)
+        if banned:
+            fail(errors, f"{f.relative_to(ROOT)}: contains banned legacy term(s): {sorted(set(b.lower() for b in banned))}")
     if not errors:
         checks.append(f"text hygiene: {len(files)} public files have no CJK/fullwidth characters and no internal paths")
 

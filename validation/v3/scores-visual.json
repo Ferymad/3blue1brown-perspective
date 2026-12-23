@@ -1,0 +1,45 @@
+{
+  "artifacts": {
+    "V-A": {
+      "task": "A",
+      "J1": 96.5,
+      "J2": 96.0,
+      "gate": "none",
+      "mean": 96.25
+    },
+    "V-B": {
+      "task": "B",
+      "J1": 96.0,
+      "J2": 97.0,
+      "gate": "none",
+      "mean": 96.5
+    },
+    "V-C": {
+      "task": "C",
+      "J1": 95.0,
+      "J2": 91.0,
+      "gate": "none",
+      "mean": 93.0
+    },
+    "V-D": {
+      "task": "D",
+      "J1": 91.0,
+      "J2": 87.0,
+      "gate": "none",
+      "mean": 89.0
+    }
+  },
+  "overall_mean": 93.6875,
+  "gates": 0,
+  "invalid": 0,
+  "min": 89.0,
+  "all_at_least_75": true,
+  "pass_criteria": {
+    "all_valid": true,
+    "gates_zero": true,
+    "V>=80": true,
+    "all>=75": true,
+    "min>=65": true
+  },
+  "verdict": "PASS"
+}

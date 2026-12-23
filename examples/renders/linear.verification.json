@@ -1,0 +1,80 @@
+{
+  "ok": true,
+  "artifact": "linear.mp4",
+  "media": {
+    "kind": "video",
+    "path": "linear.mp4",
+    "bytes": 518656,
+    "codec": "h264",
+    "pixel_format": "yuv420p",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30.0,
+    "duration_s": 12.6,
+    "frames": 378,
+    "audio_streams": []
+  },
+  "contact_sheet": "linear-contact-sheet.jpg",
+  "checks": [
+    {
+      "check": "file exists",
+      "passed": true,
+      "detail": "518656 bytes"
+    },
+    {
+      "check": "readable artifact",
+      "passed": true,
+      "detail": "video"
+    },
+    {
+      "check": "non-empty",
+      "passed": true,
+      "detail": "518656 bytes"
+    },
+    {
+      "check": "h264 video stream",
+      "passed": true,
+      "detail": "h264"
+    },
+    {
+      "check": "resolution",
+      "passed": true,
+      "detail": "1920x1080"
+    },
+    {
+      "check": "expected width",
+      "passed": true,
+      "detail": "1920 == 1920"
+    },
+    {
+      "check": "expected height",
+      "passed": true,
+      "detail": "1080 == 1080"
+    },
+    {
+      "check": "expected fps",
+      "passed": true,
+      "detail": "30.0 ~ 30.0"
+    },
+    {
+      "check": "duration positive",
+      "passed": true,
+      "detail": "12.6 s"
+    },
+    {
+      "check": "frame count positive",
+      "passed": true,
+      "detail": "378 frames"
+    },
+    {
+      "check": "silent default",
+      "passed": true,
+      "detail": "audio streams=[]"
+    },
+    {
+      "check": "contact sheet",
+      "passed": true,
+      "detail": "examples/renders/linear-contact-sheet.jpg"
+    }
+  ]
+}

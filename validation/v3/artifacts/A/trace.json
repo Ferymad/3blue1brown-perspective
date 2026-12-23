@@ -1,0 +1,48 @@
+{
+  "task": "A",
+  "a": 2,
+  "function": "f(x) = x^2",
+  "h_values": [
+    2.0,
+    1.0,
+    0.5,
+    0.25,
+    0.1,
+    0.01
+  ],
+  "slope_values": [
+    6.0,
+    5.0,
+    4.5,
+    4.25,
+    4.1,
+    4.01
+  ],
+  "tangent": {
+    "a": 2,
+    "slope": 4.0,
+    "intercept": -4.0
+  },
+  "general_rule": "d/dx x^2 = 2x",
+  "general_rule_at_a": {
+    "x": 2,
+    "2x": 4.0,
+    "tangent_slope": 4.0,
+    "tangent_equation": "y = 4x - 4"
+  },
+  "identities": {
+    "secant_slope": "(f(2+h) - f(2)) / h = ((2+h)^2 - 4) / h = 4 + h",
+    "limit": "as h -> 0, slope = 4 + h -> 4",
+    "tangent": "y = f(2) + f'(2)(x - 2) = 4 + 4(x - 2) = 4x - 4",
+    "general": "f'(x) = 2x, so at x = 2 the slope is 2x = 4"
+  },
+  "on_screen_format": {
+    "h": "two decimal places, e.g. h = 2.00",
+    "slope": "two decimal places, e.g. slope = 6.00",
+    "note": "Each held pause displays exactly the h and slope pair listed at the same index."
+  },
+  "notes": [
+    "h_values are the deliberate held checkpoints, positive and strictly decreasing; the readout also passes through intermediate values while h animates smoothly between checkpoints, computed from the same two points.",
+    "The final tangent is drawn with slope 4 and intercept -4, exactly, and is not a finite secant."
+  ]
+}

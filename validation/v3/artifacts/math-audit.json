@@ -1,0 +1,73 @@
+{
+  "A": {
+    "ok": true,
+    "h": [
+      2.0,
+      1.0,
+      0.5,
+      0.25,
+      0.1,
+      0.01
+    ],
+    "slopes": [
+      6.0,
+      5.0,
+      4.5,
+      4.25,
+      4.1,
+      4.01
+    ]
+  },
+  "B": {
+    "ok": true,
+    "total": 145.0,
+    "peak": {
+      "month": "Jul",
+      "trips_thousands": 28.7
+    },
+    "ymin": 0
+  },
+  "C": {
+    "ok": true,
+    "det": 4,
+    "image_corners": [
+      [
+        0,
+        0
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "area_scale": 4
+  },
+  "D": {
+    "ok": true,
+    "radii": [
+      1.2732,
+      0.4244,
+      0.2546,
+      0.1819,
+      0.1415
+    ],
+    "plot_mode": "vertical_projection_vs_theta",
+    "gibbs": {
+      "observed_peak_at_N5": 1.1823282088576053,
+      "observed_overshoot_above_plus_one_at_N5": 0.18232820885760526,
+      "overshoot_percent_of_2unit_jump_at_N5": 9.116410442880262,
+      "limit_peak": 1.1789797444721672,
+      "limit_overshoot_above_plus_one": 0.17897974447216725,
+      "limit_overshoot_percent_of_jump": 8.948987223608363,
+      "note": "Overshoot above +1 shrinks from 0.273 (N=1) to 0.182 (N=5) but tends to about 0.179, not 0; ripples on the flat top shrink and move toward the jumps."
+    }
+  }
+}

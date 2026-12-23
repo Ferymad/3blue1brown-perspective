@@ -1,0 +1,99 @@
+{
+  "task": "C",
+  "matrix": [
+    [
+      3,
+      1
+    ],
+    [
+      2,
+      2
+    ]
+  ],
+  "matrix_row_major": "3,1,2,2",
+  "action": "p -> M p on the standard plane; origin fixed",
+  "basis_images": {
+    "e1": [
+      3,
+      2
+    ],
+    "e2": [
+      1,
+      2
+    ]
+  },
+  "columns": [
+    [
+      3,
+      2
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "unit_square": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "unit_square_image": [
+    [
+      0,
+      0
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "unit_area": 1,
+  "image_area": 4,
+  "det": 4,
+  "area_scale": 4,
+  "det_formula": "det M = (3)(2) - (1)(2) = 4",
+  "origin_fixed": true,
+  "eigen_optional_shown": false,
+  "eigen_optional_omitted": [
+    {
+      "vector": [
+        1,
+        1
+      ],
+      "eigenvalue": 4,
+      "check": "M(1,1) = (4,4)"
+    },
+    {
+      "vector": [
+        1,
+        -2
+      ],
+      "eigenvalue": 1,
+      "check": "M(1,-2) = (1,-2)"
+    }
+  ],
+  "rendered_geometry": "all arrows, square/parallelogram vertices and readouts are computed from the matrix in source/scene.py",
+  "video_duration_s": 17.166667,
+  "final_state_fully_visible_from_s": 11.26
+}
